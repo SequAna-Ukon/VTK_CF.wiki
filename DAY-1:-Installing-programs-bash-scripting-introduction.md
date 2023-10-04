@@ -5,10 +5,12 @@ See [here](https://rnabio.org/module-00-setup/0000/08/01/Unix/) for an excellent
 If you don't yet have access to a Unix-based operating system i.e Windows, you can install Windows Subsystem for Linux (WSL) according to the [THIS](https://ubuntu.com/tutorials/install-ubuntu-on-wsl2-on-windows-10#1-overview 
 ) tutorial. If you face some errors during installation, [HERE](https://appuals.com/wsl-register-distribution-error-0x80370102-on-windows-10/) are some troubleshooting tips. Another nice alternative is [Visual Studio Code](https://code.visualstudio.com/). 
 
-We will use Gitpod for the  first-day practice based on this GitHub, you can start Gitpod using:
+Primary, the whole practice should be performed on your own laptop but in case that it's not possible, We will use Gitpod for the practice based on this GitHub, you can start Gitpod using:
+
 ````bash
 gitpod.io/#https://github.com/SequAna-Ukon/VTK2023/
 ````
+If somehow, all previous were failed, we can give you access to SequAna's computational server: sequana. connections details can be found [HERE.](https://github.com/SequAna-Ukon/VTK2023/wiki/Connecting-to-SequAna's-computational-server:-sequana)
 
 ## Part 1: bash scripting introduction
 
@@ -40,7 +42,7 @@ There are a few key formats that you should be familiar with in the realm of com
 [What are sam and bam files?](https://www.zymoresearch.com/blogs/blog/what-are-sam-and-bam-files#:~:text=SAM%20files%20are%20a%20type,the%20examples%20for%20this%20section.)
 
 
-## Part 3: Installing software in your user directory
+## Part 3: Installing software in your directory
 We'll need some programs if we're going to do some work.
 
 One way to install programs on a Linux system is at the system level.
@@ -73,9 +75,13 @@ We will work with this program later on to download data. But first, let's meet 
 
 See [here](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html) for managing environments with conda. Conda can be installed in your home directory without root access (sudo access) and enables you to install programs locally.
 
-> **Exercise:** Install [miniconda](https://docs.conda.io/en/latest/miniconda.html) in your sequana home directory. If you're not sure which options to select, ask! Once it's installed you'll need to start a new ssh session.
+Recently, another faster package manager has been developed named [mamba](https://mamba.readthedocs.io/en/latest/index.html). mamba, can be installed using [THIS] (https://mamba.readthedocs.io/en/latest/micromamba-installation.html) guide but it can be installed through conda as well.  
 
-Great! We now have the ability to create environments and install programs locally using the 'conda' command.
+> **Exercise:** Install [miniconda](https://docs.conda.io/en/latest/miniconda.html) in your home directory. If you're not sure which options to select, ask! Once it's installed you'll need to start a new ssh session.
+
+> **Exercise:** mamba using conda and try to use both and determine their performance deferences.
+
+Great! We now have the ability to create environments and install programs locally using the 'conda' or 'mamba' command.
 
 > **Exercise**: Create a new environment called `kallisto_env` and in it install: 
 > - [kallisto](https://anaconda.org/bioconda/kallisto)
@@ -87,17 +93,19 @@ We will use this environment later on.
 ## Part 4: Fetching data, directory permissions, and working with symlinks
 Now it's time to get some data.
 
-> **Exercise:** Find where the data from each of the studies is deposited. Use the ENA File Downloader that you installed earlier to download data from ONE of the samples from the Böstrom et al 2017 paper.
+> **Exercise:** Find where the data from Böstrom et al 2017 paper is deposited. Use the ENA File Downloader that you installed earlier to download a subset of data that represents HeLa (G1, S, and G2) cell samples from the Böstrom et al 2017 paper.
+
+
+````bash
+java -jar ena-file-downloader/ena-file-downloader.jar --accessions=[accession1], [accession2],..........  --format=RAW_READS --location=./ --protocol=FTP --asperaLocation=null --email=[your_email]
+````
 
 Wow! Great work, you've now got real sequencing data in your home directory.
 
-I only asked you to get 1 sample's worth of data because it would be redundant to have the same data downloaded multiple times on the server.
-
-And guess what, I've already downloaded the data we need. It's in the following directory on sequana: `/home/VTK/bostrom/raw_reads`.
+For emergencies, I've already downloaded the data we need. It's in the following directory on sequana: `/home/VTK/bostrom/raw_reads`.
 
 > **Exercise:** Go take a look at the data. How big is the data?
 
-One of the great things about operating on a Linux system is that it's designed to allow concurrent access by multiple users.
 
 > **Exercise**: Take a look at the permissions for the data directory. What does it tell you about access to the directory? What is a group in Linux? Which groups are you a member of?
 
@@ -107,5 +115,4 @@ Now you know where the data is, you can either work directly with that data, or 
 
 > **Exercise**: Create a directory structure in your directory to hold the data. Create symlinks to populate the directories with symlinks to the sequencing files.
 
-That brings us to the end of the 'first day'. How long did it take us? Hopefully, we didn't use up the full day because tomorrow we'll be doing some R in the latter half of the day. So for the remainder of today, I'd like you to spend some time getting familiar with R. If we run out of time then you can do it at home. 
-This means getting it installed on your system. 
+That brings us to the end of the 'first day'. How long did it take us? Hopefully, we didn't use up the full day because tomorrow we'll be doing some R in the latter day. So for the remainder of today, I'd like you to spend some time getting familiar with R. If we run out of time then you can do it at home. This means getting it installed on your system. 
