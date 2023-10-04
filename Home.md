@@ -1,1 +1,1 @@
-Welcome to the VTK2023 wiki!
+Welcome to the [Advanced Technologies for the Life Sciences (VTK2023): Bioinformatics Practical](https://github.com/SequAna-Ukon/VTK2023/tree/main#advanced-technologies-for-the-life-sciences-vtk2023-bioinformatics-practical) wiki!
