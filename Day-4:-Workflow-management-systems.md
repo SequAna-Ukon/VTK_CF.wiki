@@ -19,6 +19,7 @@ i believe that after reading the pipeline documentation, you can run it by yours
 
 Let's start from the very beginning using nf-core. Since we can use a pipeline line called [fetching](https://nf-co.re/fetchngs/1.10.0) to download the raw data from GeneBank. One advantage of using this pipeline is that it will prepare the metadata file for us after activating the falg ````--nf_core_pipeline rnaseq````
 
+
 ````bash
 nextflow run nf-core/fetchngs  -profile conda --input ids.csv --nf_core_pipeline rnaseq  --outdir raw_reads
 ````
