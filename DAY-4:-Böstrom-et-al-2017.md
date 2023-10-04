@@ -1,0 +1,121 @@
+## Part 7: preprocessing:
+For Boström there is a single fastq file per sample.
+
+> **Exercise**: Open up the fastq file and have a look at it. Can you deduce the structure of the fastq format from this file? What is the /1 at the end of the reads? How about those quality scores, what use will we make of them?
+
+It's common practice to remove low-quality bases at the beginning and ends of reads and to check for and remove adapters?
+
+> **Exercise**: Discuss: Why are there still adapters in my sequences if the sequencing starts after the adapters?
+
+There are a couple of options for removing low-quality bases and adapters.
+
+> **Exercise**: Have a look at a couple of the options: [fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/), [fastp](https://github.com/OpenGene/fastp) and [trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic). Specifically, see if you can resolve any differences between the programs. Is one easier to use than the others? Do they all have the same functionality? Let's say you want to remove adapters and trim for quality score at the beginning and end of the read at a phred score of 20.
+
+[What is a phred score?](https://en.wikipedia.org/wiki/Phred_quality_score)
+
+I've worked with each of these over the years. For ease of speed, I like fastp.
+
+> **Exercise**: Although we downloaded all of the sequencing files from all of the boström samples, we're only interested in those samples that are HeLa cells. Delete the SymLinks you created that relate to the U20S cells. Do you remember where to find the information about which SRRs relate to which samples? Do you remember the bostrom_meta.csv file that I created? Perhaps you could look in there also?
+
+> **Exercise**: Install fastp and run it on each of the samples. Set the quality threshold to 20. Think about where the outputs from running fastp will go.
+
+```bash
+fastp  -q 20 -i [raw_reads].fastq.gz -o [clean_reads].fastq.gz
+````
+
+## Part 8: preparing the reference
+
+> **Exercise**: Discuss: What do you think is the next step after pre-processing? It's important to have a good overview of what you are trying to achieve and how.
+
+It's time to map and count!
+
+When it comes to mapping we have several options available to us.
+
+These can largely be categorized into two:
+- map the reads to a genome and then count them
+- pseudo-align the reads to a transcriptome
+
+[What is mapping?](https://training.galaxyproject.org/training-material/topics/sequence-analysis/tutorials/mapping/tutorial.html)
+
+[What is a splice-aware aligner?](https://www.biostars.org/p/175454/)
+
+[What is pseudo-alignment?](https://tinyheero.github.io/2015/09/02/pseudoalignments-kallisto.html)
+
+> **Exercise**: Discuss: Understanding that pseudo aligners generally map to a transcriptome whereas traditional splice-aware mappers such as STAR map to a genome, can you think of a downside to working with a pseudo-aligner?
+
+We're going to go the pseudo-alignment route with [kallisto](https://pachterlab.github.io/kallisto/): it's fast and does exactly what we need. As we're working with Human data, there is a well-established set of transcripts to map to (the transcriptome).
+
+I've downloaded the Ensembl transcriptome (release 107) from [here](https://ftp.ensembl.org/pub/release-107/fasta/homo_sapiens/cdna/). I've downloaded it here: `/home/VTK/bostrom/reference/`
+
+> **Exercise**: symlink the transcriptome into your directory structure somewhere. Look at the first 10 or so lines of the transcriptome using `less` piped into `head`.
+
+We need to do some work on this reference before we use it.
+
+Later on, we're going to make a file that maps the transcript name to the gene name. Don't worry about what that means just now. But what we do need to do is remove the ".1" or ".X" that follows the Ensembl identifier.
+
+We're going to do this using [AWK](https://en.wikipedia.org/wiki/AWK). Even knowing about AWK makes you a next-level geek. AWK is sort of a programming language like R or Python. But it acts in a very special way, line by line. The command we're going to run is VERY simple but it gets the job done.
+
+> **Exercise**: In the directory where you have symlinked the reference file to, run the following awk command
+
+```less Homo_sapiens.GRCh38.cdna.all.fa.gz | awk -F '.' '{print $1}' | head```
+
+> What is this doing?
+> Now modify the command so that you write the full results to a new file:
+>
+> ```less Homo_sapiens.GRCh38.cdna.all.fa.gz | awk -F '.' '{print $1}' > Homo_sapiens.GRCh38.cdna.all.short_name.fa```
+
+This new file that we've created `Homo_sapiens.GRCh38.cdna.all.short_name.fa` is the file that we're going to work with for doing our analysis.
+
+> **Exercise:** Gzip the newly created file using `pigz`. If pigz isn't installed, install it.
+
+## Part 9: indexing the reference
+
+Before we map or align, we index our reference.
+
+[Why index?](https://www.biostars.org/p/212594/)
+
+> **Exercise**: Using your kallisto_env environment that you made earlier, index the reference 'short_name' transcriptome.
+
+[What is the GRCh38 assembly?](https://gatk.broadinstitute.org/hc/en-us/articles/360035890951-Human-genome-reference-builds-GRCh38-or-hg38-b37-hg19)
+
+````bash
+kallisto index -i Homo_sapiens.GRCh38.cdna.all.kallisto.index Homo_sapiens.GRCh38.cdna.all.short_name.fa
+````
+
+## Part 9: pseudo-alignment with kallisto
+
+> **Exercise**: Now perform the pseudo-alignment following the kallisto documentation. Use 10 cores each time you run kallisto count. You'll need to specify some extra information to kallisto. See if you can figure out what these are. Don't be afraid to have a go running it.
+
+````bash
+kallisto quant -i [indexed_reference] -o ./ -t [10] --single -l 200 -s 30 clean_read
+````
+
+## Part 10: importing your data into R
+
+Once you're successfully run kallisto have a look at the output directory of kallisto count. Take a look in some of the files. If you're not familiar with a file's extension, google it.
+
+In abundance.csv you'll see there is a column tpm.
+
+Raw read counts cannot be used to compare expression levels between samples due to the need to account for differences in transcript length, total number of reads per sample, and sequencing biases. Therefore, RNA-seq isoform quantification software summarizes transcript expression levels either as TPM (transcript per million), RPKM (reads per kilobase of transcript per million reads mapped), or FPKM (fragments per kilobase of transcript per million reads mapped); all three measures account for sequencing depth and feature length.
+
+> **Exercise**: Research: What is tpm? What are RPKM and FPKM? Do the descriptions make sense?
+
+> **Exercise**: Discuss, what are we going to count? Transcripts or Genes?
+
+There is a package designed specifically to import data from the output of kallisto. It's called [tximport](https://bioconductor.org/packages/release/bioc/vignettes/tximport/inst/doc/tximport.html).
+
+We'll use this to import our data. As part of importing the data, we will collapse our count data from the transcript level to the gene level. tximport can also help us with that. To do that we need to provide tximport with a dataframe that maps the transcript ID to a gene ID. Several transcripts can originate from a single gene. These are referred to as isoforms. To generate the tx2gene data frame, we can use another package called [makeTxDbFromEnsembl](https://rdrr.io/bioc/GenomicFeatures/man/makeTxDbFromEnsembl.html) from the [GenomicFeatures](https://bioconductor.org/packages/release/bioc/html/GenomicFeatures.html) package. This can all get a little complicated so I'll help you with this.
+
+You will find that there is considerable documentation on the above, both as part of the tximport documentation but also with the [DESEQ2](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html) program that we will use to do the differential expression analysis.
+
+I've created a file that contains the meta information for the samples here: `/home/VTK/bostrom/bostrom_meta.csv`.
+
+I generated it from [this](https://www.ncbi.nlm.nih.gov/Traces/study/?acc=PRJNA413699&o=acc_s%3Aa&s=SRR6150369,SRR6150370,SRR6150371,SRR6150372,SRR6150373,SRR6150374,SRR6150375,SRR6150376,SRR6150377,SRR6150378,SRR6150379,SRR6150380,SRR6150381,SRR6150382,SRR6150383,SRR6150384,SRR6150385,SRR6150386,SRR6150387,SRR6150388,SRR6150389). You'll notice that I combined the reads from the same sample.
+
+> **Exercise**: import your outputs from kallisto into R so that we can use DESeq2 to analyze them. If you're up for the challenge, have a go at doing it yourself following the [DESeq2 documentation](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html#input-data). Else I've created an R script [here](https://github.com/SequAna-Ukon/VTK2023/blob/main/bostrom.r) that contains all downstream analyses steps, including plotting. 
+
+Now it's time for us to create the DESeq2 object and perform the analysis.
+
+The DESeq2 documentation is fantastic and I would suggest you open it up now and follow along. To create the first figure from the paper we'll be using some of the standard approaches in this document. OR WILL WE!
+
+> **Exercise**: Have you thought about how we create a heat map like the one they produced in the paper? Have a look at the methods of the paper. Critically appraise them. Do you think they are sufficient to be able to reproduce the findings?
