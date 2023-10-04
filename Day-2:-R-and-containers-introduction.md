@@ -1,3 +1,4 @@
+## R
 Either install [Rstudio](https://posit.co/) or [Visual Studio Code](https://code.visualstudio.com/) (my personal favourite). I'm here to help. Also, Here is a helpful tutorial [doc](https://code.visualstudio.com/docs/languages/r#_workspace-viewer) and [video](https://www.youtube.com/watch?v=hOe5eYcQrCw&t=383s). Then, you can test R using some simple coding.  
 
 ````bash
@@ -38,3 +39,4 @@ bio_pkgs <- c("dplyr", "tidyverse", "stringr", "RMariaDB", "tximport", "DESeq2",
 
 BiocManager::install(bio_pkgs)
 ````
+## docker and singularity containers
