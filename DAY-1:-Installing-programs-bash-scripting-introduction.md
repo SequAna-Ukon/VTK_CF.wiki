@@ -40,46 +40,6 @@ There are a few key formats that you should be familiar with in the realm of com
 [What are sam and bam files?](https://www.zymoresearch.com/blogs/blog/what-are-sam-and-bam-files#:~:text=SAM%20files%20are%20a%20type,the%20examples%20for%20this%20section.)
 
 
-## Part 3: Connecting to SequAna's computational server: sequana
-We will perform much of our analyses on SequAna's
-computational server that is creatively named 'sequana'.
-
-
-To connect to sequana we will use ssh.
-
-[What is ssh?](https://www.one.com/en/hosting/what-is-ssh?gclid=Cj0KCQiA1ZGcBhCoARIsAGQ0kkrTFwKizUcQFfXtTDS4WRrrzbZaVqN39hW5ROgMA8ilhZUerT15aWAaAnqlEALw_wcB)
-
-To connect using ssh, we will use ssh-keys.
-
-What are ssh-keys?(https://jumpcloud.com/blog/what-are-ssh-keys)
-
-> **Exercise:** Generate a pair of ssh-keys. Send the public key to Ben for installation on the server along with your username. N.B. if working on Windows, try to use the Open SSH Client on the command line with the command: `ssh-keygen`. For both Windows and mac, the key should be saved to the default location which should be a hidden folder called `.ssh` inside your user's base directory.
-
-> **Exercise:** ssh into the SequAna server once Ben has installed your SSH keys. Ask Abdo for SequAna's IP. (optional) [set up](https://linuxize.com/post/using-the-ssh-config-file/) a 'config' file in '.ssh' so that you don't have to enter your IP and username every time you want to 
-
-````bash
-ssh [sequana]
-````
-> **Exercise:** Based on your CL training, create a directory with your name on the sequana (VTK23) home directory.
-
-
-
-## Part 4: Getting files in and out of the server
-Obviously, there will be many occasions where you want to either load files onto the server or take files off of their server.
-
-We will cover that now.
-
-The most common way to do this is using [scp](https://linuxize.com/post/how-to-use-scp-command-to-securely-transfer-files/) (secure copy).
-
-````bash
-scp [file] sequana:
-scp sequana:[file] ./
-````
-
-> **Exercise**: Try to upload [this](https://github.com/SequAna-Ukon/VTK2023/blob/main/CL_VTK_data/1kP_Sample_List.csv) file to your directory on sequana and pull it down.
-
-
-
 That brings us to the end of the 'first day'. How long did it take us? Hopefully, we didn't use up the full day because tomorrow we'll be doing some R in the latter half of the day. So for the remainder of today, I'd like you to spend some time getting familiar with R. If we run out of time then you can do it at home. 
 This means getting it installed on your system. Either install [Rstudio](https://posit.co/) or [Visual Studio Code](https://code.visualstudio.com/) (my personal favourite). I'm here to help. Also, Here is a helpful tutorial [doc](https://code.visualstudio.com/docs/languages/r#_workspace-viewer) and [video](https://www.youtube.com/watch?v=hOe5eYcQrCw&t=383s). Then, you can test R using some simple coding.  
 
