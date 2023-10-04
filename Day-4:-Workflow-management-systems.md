@@ -21,12 +21,12 @@ Let's start from the very beginning using nf-core. Since we can use a pipeline l
 
 
 ````bash
-nextflow run nf-core/fetchngs  -profile conda --input ids.csv --nf_core_pipeline rnaseq  --outdir raw_reads
+nextflow run nf-core/fetchngs  -profile conda/mamba --input ids.csv --nf_core_pipeline rnaseq  --outdir raw_reads
 ````
 
 - Did you notice that we can use the conda package management system by using  the flag ````-profile conda````, which is another advantage of using Nextflow. 
 
-> **Exercise** Try to download the Hela raw reads from the Böstrom et al 2017 study using fetching pipeline. you can use the list of accession numbers that I prepared ````home/VTK/bostrom/ids.csv```` feel free to prepare your own file according to the documentation.
+> **Exercise** Try to download the Hela raw reads from the Böstrom et al 2017 study using fetching pipeline. you can use the list of accession numbers that I prepared ````ids.csv```` feel free to prepare your own file according to the documentation.
 
 
 ````bash
