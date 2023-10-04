@@ -9,7 +9,7 @@ There is! It's called [Nextflow](https://www.nextflow.io/docs/latest/getstarted.
 
 ## part 2: nf-core
 
-If you are not really exited by Nextflow or programming generally, then the good new that still it will be work with Nexflow by using the developed pipelines at [nf-core](https://nf-co.re/).   nf-core is a community effort to collect a curated set of analysis pipelines built using Nextflow. It provides highly automated and optimised pipelines that guarantee reproducibility of results for their users. Single users profit from portable, documented, and easy-to-use workflows
+If you are not really exited by Nextflow or programming generally, then the good new that still it will be work with Nexflow by using the developed pipelines at [nf-core](https://nf-co.re/). nf-core is a community effort to collect a curated set of analysis pipelines built using Nextflow. It provides highly automated and optimised pipelines that guarantee reproducibility of results for their users. Single users profit from portable, documented, and easy-to-use workflows
 
 Sure, note all analyses pipeline are avaliable but the good news is a bulk-RNASeq is avaliable which can be used for our data. Then let's take a look on it. 
 
@@ -19,7 +19,9 @@ i believe that after reading the pipeline documentation, you can run it by yours
 
 Let's start from the very beginning using nf-core. Since we can use a pipeline line called [fetching](https://nf-co.re/fetchngs/1.10.0) to download the raw data from GeneBank. One advantage of using this pipeline is that it will prepare the metadata file for us after activating the falg ````--nf_core_pipeline rnaseq````
 
+````bash
 nextflow run nf-core/fetchngs  -profile conda --input ids.csv --nf_core_pipeline rnaseq  --outdir raw_reads
+````
 
 - Did you notice that we can use the conda package management system by using  the flag ````-profile conda````, which is another advantage of using Nextflow. 
 
