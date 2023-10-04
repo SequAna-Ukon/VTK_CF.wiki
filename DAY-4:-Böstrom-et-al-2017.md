@@ -1,4 +1,4 @@
-## Part 7: preprocessing:
+## Part 1: preprocessing:
 For Boström there is a single fastq file per sample.
 
 > **Exercise**: Open up the fastq file and have a look at it. Can you deduce the structure of the fastq format from this file? What is the /1 at the end of the reads? How about those quality scores, what use will we make of them?
@@ -23,7 +23,7 @@ I've worked with each of these over the years. For ease of speed, I like fastp.
 fastp  -q 20 -i [raw_reads].fastq.gz -o [clean_reads].fastq.gz
 ````
 
-## Part 8: preparing the reference
+## Part 2: preparing the reference
 
 > **Exercise**: Discuss: What do you think is the next step after pre-processing? It's important to have a good overview of what you are trying to achieve and how.
 
@@ -82,7 +82,7 @@ Before we map or align, we index our reference.
 kallisto index -i Homo_sapiens.GRCh38.cdna.all.kallisto.index Homo_sapiens.GRCh38.cdna.all.short_name.fa
 ````
 
-## Part 9: pseudo-alignment with kallisto
+## Part 3: pseudo-alignment with kallisto
 
 > **Exercise**: Now perform the pseudo-alignment following the kallisto documentation. Use 10 cores each time you run kallisto count. You'll need to specify some extra information to kallisto. See if you can figure out what these are. Don't be afraid to have a go running it.
 
@@ -90,7 +90,7 @@ kallisto index -i Homo_sapiens.GRCh38.cdna.all.kallisto.index Homo_sapiens.GRCh3
 kallisto quant -i [indexed_reference] -o ./ -t [10] --single -l 200 -s 30 clean_read
 ````
 
-## Part 10: importing your data into R
+## Part 4: importing your data into R
 
 Once you're successfully run kallisto have a look at the output directory of kallisto count. Take a look in some of the files. If you're not familiar with a file's extension, google it.
 
