@@ -30,7 +30,7 @@ nextflow run nf-core/fetchngs  -profile conda/mamba --input ids.csv --nf_core_pi
 
 
 ````bash
-nextflow run nf-core/rnaseq -r 3.12.0 -profile singularity --input raw_reads/samplesheet/samplesheet.csv --outdir bostrom_nfcore --genome GRCh38 --trimmer fastp --pseudo_aligner salmon --skip_alignment
+nextflow run nf-core/rnaseq -r 3.12.0 -profile singularity/mamba --input raw_reads/samplesheet/samplesheet.csv --outdir bostrom_nfcore --genome GRCh38 --trimmer fastp --pseudo_aligner salmon --skip_alignment
 ````
 
 For saving time, you can skip the alignment step and avoid downloading the reference and the indexing steps by giving the pipeline its paths as follows:
