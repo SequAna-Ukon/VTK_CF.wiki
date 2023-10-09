@@ -116,3 +116,10 @@ Now you know where the data is, you can either work directly with that data, or 
 > **Exercise**: Create a directory structure in your directory to hold the data. Create symlinks to populate the directories with symlinks to the sequencing files.
 
 That brings us to the end of the 'first day'. How long did it take us? Hopefully, we didn't use up the full day because tomorrow we'll be doing some R in the latter day. So for the remainder of today, I'd like you to spend some time getting familiar with R. If we run out of time then you can do it at home. This means getting it installed on your system. 
+Don't forget to update your R to the version 4.1.2 using:
+
+````bash
+mamba install -c conda-forge r-base=4.1.2
+
+````
+ 
