@@ -97,7 +97,7 @@ Now it's time to get some data.
 
 
 ````bash
-java -jar ena-file-downloader/ena-file-downloader.jar --accessions=[accession1], [accession2],..........  --format=RAW_READS --location=./ --protocol=FTP --asperaLocation=null --email=[your_email]
+java -jar ena-file-downloader/ena-file-downloader.jar --accessions=[accession1], [accession2],..........  --format=READS_FASTQ --location=./ --protocol=FTP --asperaLocation=null --email=[your_email]
 ````
 
 Wow! Great work, you've now got real sequencing data in your home directory.
