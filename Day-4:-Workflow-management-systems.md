@@ -9,32 +9,34 @@ There is! It's called [Nextflow](https://www.nextflow.io/docs/latest/getstarted.
 
 ## part 2: nf-core
 
-If you are not really exited by Nextflow or programming generally, then the good new that still it will be work with Nexflow by using the developed pipelines at [nf-core](https://nf-co.re/). nf-core is a community effort to collect a curated set of analysis pipelines built using Nextflow. It provides highly automated and optimised pipelines that guarantee reproducibility of results for their users. Single users profit from portable, documented, and easy-to-use workflows
+If you are not really excited by Nextflow or programming generally, then the good news that still it will be working with Nexflow by using the developed pipelines at [nf-core](https://nf-co.re/). nf-core is a community effort to collect a curated set of analysis pipelines built using Nextflow. It provides highly automated and optimized pipelines that guarantee the reproducibility of results for their users. Single users profit from portable, documented, and easy-to-use workflows
 
-Sure, note all analyses pipeline are avaliable but the good news is a bulk-RNASeq is avaliable which can be used for our data. Then let's take a look on it. 
+Sure, not all analysis pipelines are available but the good news is a bulk-RNASeq is available which can be used for our data. Then let's take a look at it. 
 
 > **Exercise** You will find that there is considerable documentation on nf-core [here](https://nf-co.re/docs/usage/introduction). Also, please read carefully documentation of the nf-core [rnaseq pipeline](https://nf-co.re/rnaseq/3.12.0)
 
 i believe that after reading the pipeline documentation, you can run it by yourself but here i will brief some hands-out
 
-Let's start from the very beginning using nf-core. Since we can use a pipeline line called [fetching](https://nf-co.re/fetchngs/1.10.0) to download the raw data from GeneBank. One advantage of using this pipeline is that it will prepare the metadata file for us after activating the falg ````--nf_core_pipeline rnaseq````
+Let's start from the very beginning using nf-core. We can use a pipeline line called [fetching](https://nf-co.re/fetchngs/1.10.0) to download the raw data from GeneBank. One advantage of using this pipeline is that it will prepare the metadata file for us after activating the falg ````--nf_core_pipeline rnaseq````
 
 
 ````bash
-nextflow run nf-core/fetchngs  -profile conda/mamba --input ids.csv --nf_core_pipeline rnaseq  --outdir raw_reads
+nextflow run nf-core/fetchngs  -profile mamba --input ids.csv --nf_core_pipeline rnaseq  --outdir raw_reads
 ````
 
-- Did you notice that we can use the conda package management system by using  the flag ````-profile conda````, which is another advantage of using Nextflow. 
+- Did you notice that we can use the conda package management system by using the flag ````-profile mamba````, which is another advantage of using Nextflow. 
 
 > **Exercise** Try to download the Hela raw reads from the Böstrom et al 2017 study using fetching pipeline. you can use the list of accession numbers that I prepared ````ids.csv```` feel free to prepare your own file according to the documentation.
 
+- Unfortunately, the pipeline sometimes doesn't work due to the continuous updates. Anyway, I already downloaded the required data for the next task on Gitpod 
 
 ````bash
 nextflow run nf-core/rnaseq -r 3.12.0 -profile singularity/mamba --input raw_reads/samplesheet/samplesheet.csv --outdir bostrom_nfcore --genome GRCh38 --trimmer fastp --pseudo_aligner salmon --skip_alignment
 ````
+- This command will produce very big intermediate files, then it may not be possible to run on your laptop. To save time, you can skip the alignment step and avoid downloading the reference and the indexing steps by giving the pipeline its paths as follows:
 
-For saving time, you can skip the alignment step and avoid downloading the reference and the indexing steps by giving the pipeline its paths as follows:
+- still, this example may be challenging to do on a laptop, so I already set and test it on the Gitpod
 
 ````bash
-nextflow run nf-core/rnaseq -r 3.12.0 -profile singularity --input raw_reads/samplesheet/samplesheet.csv --outdir bostrom_nfcore --fasta /home/VTK/bostrom/Reference/GRCh38.fa --gtf /home/VTK/bostrom/Reference/GRCh38.gtf --salmon_index /home/VTK/bostrom/Reference/salmon/ --trimmer fastp --pseudo_aligner salmon --skip_alignment
+nextflow run nf-core/rnaseq -r 3.12.0 -c VTK2023/nextflow.config -profile docker --input Reference/raw_reads/samplesheet/samplesheet.csv --outdir bostrom_nfcore --fasta Reference/GRCh38.fa --gtf Reference/GRCh38.gtf --trimmer fastp --pseudo_aligner salmon --skip_alignment
 ````
