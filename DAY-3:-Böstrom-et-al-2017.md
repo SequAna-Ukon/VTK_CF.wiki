@@ -88,7 +88,7 @@ kallisto index -i Homo_sapiens.GRCh38.cdna.all.kallisto.index Homo_sapiens.GRCh3
 > **Exercise**: Now perform the pseudo-alignment following the kallisto documentation. Use 10 cores each time you run kallisto count. You'll need to specify some extra information to kallisto. See if you can figure out what these are. Don't be afraid to have a go running it.
 
 ````bash
-kallisto quant -i [indexed_reference] -o ./[sample name] -t [10] --single -l 200 -s 30 clean_read
+kallisto quant -i [indexed_reference] -o [sample name] -t [10] --single -l 200 -s 30 clean_read
 ````
 > **Exercise**: Group kallisto quant command outputs from all samples under one folder ````kallisto_out````
 
