@@ -39,4 +39,3 @@ bio_pkgs <- c("dplyr", "tidyverse", "stringr", "RMariaDB", "tximport", "DESeq2",
 
 BiocManager::install(bio_pkgs)
 ````
-## docker and singularity containers
