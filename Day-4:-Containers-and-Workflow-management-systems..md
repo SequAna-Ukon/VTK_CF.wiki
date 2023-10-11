@@ -1,4 +1,7 @@
-## part 1: Nextflow!
+## part 1: Containers
+
+
+## part 2: Nextflow!
 Let's be honest, running fastp once on each of the samples is super annoying. I guess we could generate a bash script to do it for us, but that would be pretty complicated and it would likely run in parallel, and we'd still have to manually take care of the directory structures for the results, and keep track of which versions of the software we used etc. etc. etc. And this was just for one bioinformatic tool! A typical pipeline may have upwards of 10 tools used in sequence, with the outputs combined in certain ways.
 
 What if I told you there was a better way?!
@@ -7,7 +10,7 @@ There is! It's called [Nextflow](https://www.nextflow.io/docs/latest/getstarted.
 
 > **Exercise**: I have written [this](https://github.com/SequAna-Ukon/VTK2023/blob/main/bostrom.nf) Nextflow script and its [config file](https://github.com/SequAna-Ukon/VTK2023/blob/main/nextflow.config)  that will do preprocessing step using fastp. Try to edit it in a way that it can perform the indexing and pseudo-alignment steps as well. What do you think? If you were to continue with bioinformatics, would you invest the time to learn Nextflow. What are some of the other benefits of working with Nextflow?
 
-## part 2: nf-core
+## part 3: nf-core
 
 If you are not really excited by Nextflow or programming generally, then the good news that still it will be working with Nexflow by using the developed pipelines at [nf-core](https://nf-co.re/). nf-core is a community effort to collect a curated set of analysis pipelines built using Nextflow. It provides highly automated and optimized pipelines that guarantee the reproducibility of results for their users. Single users profit from portable, documented, and easy-to-use workflows
 
