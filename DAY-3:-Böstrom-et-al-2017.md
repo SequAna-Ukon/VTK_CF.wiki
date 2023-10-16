@@ -58,12 +58,12 @@ We're going to do this using [AWK](https://en.wikipedia.org/wiki/AWK). Even know
 
 > **Exercise**: In the directory where you have symlinked the reference file to, run the following awk command
 
-```less Homo_sapiens.GRCh38.cdna.all.fa.gz | awk -F '.' '{print $1}' | head```
+```zcat Homo_sapiens.GRCh38.cdna.all.fa.gz | awk -F '.' '{print $1}' | head```
 
 > What is this doing?
 > Now modify the command so that you write the full results to a new file:
 >
-> ```less Homo_sapiens.GRCh38.cdna.all.fa.gz | awk -F '.' '{print $1}' > Homo_sapiens.GRCh38.cdna.all.short_name.fa```
+> ```zcat Homo_sapiens.GRCh38.cdna.all.fa.gz | awk -F '.' '{print $1}' > Homo_sapiens.GRCh38.cdna.all.short_name.fa```
 
 This new file that we've created `Homo_sapiens.GRCh38.cdna.all.short_name.fa` is the file that we're going to work with for doing our analysis.
 
