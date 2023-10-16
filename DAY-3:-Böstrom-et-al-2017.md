@@ -48,7 +48,7 @@ We're going to go the pseudo-alignment route with [kallisto](https://pachterlab.
 I've downloaded the Ensembl transcriptome (release 107) from [here](https://ftp.ensembl.org/pub/release-107/fasta/homo_sapiens/cdna/). 
 For emergencies, I've already downloaded the data we need. It's in the following directory on sequana: `/home/VTK/bostrom/reference/`
 
-> **Exercise**: symlink the transcriptome into your directory structure somewhere. Look at the first 10 or so lines of the transcriptome using `less` piped into `head`.
+> **Exercise**: symlink the transcriptome into your directory structure somewhere. Look at the first 10 or so lines of the transcriptome using `zcat` piped into `head`.
 
 We need to do some work on this reference before we use it.
 
