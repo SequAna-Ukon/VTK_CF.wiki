@@ -68,7 +68,7 @@ The documentation of the output structure for cellranger aggr is [here](https://
 
 > **Exercise**: Again, pull down the .html and cloupe files to visualize the results. Can you see the addition of the additional samples?
 
-## Part 1: Preparing R
+## Part 4: Preparing R
 We've done the heavy computing on the computational server. If you remember, the sequencing files that we started with were very large and the computation would have taken a very long time on your laptop - if it was possible at all.
 
 However, the files that we've ended up with are not so large - about 100MB.
@@ -155,7 +155,7 @@ Now that we have completed the pre-processing of the data.
 > **Exercise**: Visualize the data again to make sure that the filtering has been applied. Has it?
 
 > **Exercise**: How would we produce the figure from the paper that shows library size plotted against mitochrondrial transcript percent?
-## Part 16: Normalization and dimensionality reduction
+## Part 6: Normalization and dimensionality reduction
 
 You'll hear the term normalization a lot in computational biology and data science.
 
@@ -245,7 +245,7 @@ ElbowPlot(mc, ndims=35)
 ```
 > **Exercise**: How many PCs should we move forwards with? How many did the authors choose?
 
-## Part 17: Clustering, non-linear dimensional reduction and identifying cluster biomarkers
+## Part 7: Clustering, non-linear dimensional reduction and identifying cluster biomarkers
 Seurat implements a graph-based approach to clustering.
 
 Cells are embeded in a graph structure - for example a K-nearest neighbor (KNN) graph, with edges drawn between cells with similar feature expression patterns, and then attempt to partition this graph into highly interconnected ‘quasi-cliques’ or ‘communities’.
