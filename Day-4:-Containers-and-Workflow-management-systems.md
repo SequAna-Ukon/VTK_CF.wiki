@@ -33,15 +33,15 @@ nextflow run nf-core/fetchngs  -profile mamba --input ids.csv --nf_core_pipeline
 
 > **Exercise** Try to download the Hela raw reads from the Böstrom et al 2017 study using fetching pipeline. you can use the list of accession numbers that I prepared ````ids.csv```` feel free to prepare your own file according to the documentation.
 
-- Unfortunately, the pipeline sometimes doesn't work due to the continuous updates. Anyway, I already downloaded the required data for the next task on Gitpod 
+- Anyway, I already downloaded the required data for the next task on Gitpod. So if run the nf-core/fetchngs on your Gitpod, make sure to clean all images ````nextflow clean -f```` and remove ````work```` and ````raw_reads```` directories before runing the following nexflow tasks, to safe the limited space.
 
 ````bash
-nextflow run nf-core/rnaseq -r 3.12.0 -profile singularity/mamba --input raw_reads/samplesheet/samplesheet.csv --outdir bostrom_nfcore --genome GRCh38 --trimmer fastp --pseudo_aligner salmon --skip_alignment
+nextflow run nf-core/rnaseq -r 3.13.1 -profile singularity/mamba -bg --input raw_reads/samplesheet/samplesheet.csv --outdir bostrom_nfcore --genome GRCh38 --trimmer fastp --pseudo_aligner salmon --skip_alignment
 ````
 - This command will produce very big intermediate files, then it may not be possible to run on your laptop. To save time, you can skip the alignment step and avoid downloading the reference and the indexing steps by giving the pipeline its paths as follows:
 
-- Still, this example may be challenging to do on a laptop, so I already set and test it on the Gitpod
+- Still, this example may be challenging to do on a laptop, so I already set and tested it on Gitpod
 
 ````bash
-nextflow run nf-core/rnaseq -r 3.12.0 -c VTK2023/nextflow.config -profile docker --input Reference/raw_reads/samplesheet/samplesheet.csv --outdir bostrom_nfcore --fasta Reference/GRCh38.fa --gtf Reference/GRCh38.gtf --trimmer fastp --pseudo_aligner salmon --skip_alignment
+nextflow run nf-core/rnaseq -r 3.13.1 -c nextflow.config -profile docker --input Reference/raw_reads/samplesheet/samplesheet.csv --outdir bostrom_nfcore --fasta Reference/GRCh38.fa --gtf Reference/GRCh38.gtf -bg --trimmer fastp --pseudo_aligner salmon --skip_alignment
 ````
