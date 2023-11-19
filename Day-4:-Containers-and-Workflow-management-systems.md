@@ -12,6 +12,12 @@ There is! It's called [Nextflow](https://www.nextflow.io/docs/latest/getstarted.
 
 > **Exercise**: I have written [this](https://github.com/SequAna-Ukon/VTK2023/blob/main/bostrom.nf) Nextflow script and its [config file](https://github.com/SequAna-Ukon/VTK2023/blob/main/nextflow.config)  that will do preprocessing step using fastp. Try to edit it in a way that it can perform the indexing and pseudo-alignment steps as well. What do you think? If you were to continue with bioinformatics, would you invest the time to learn Nextflow. What are some of the other benefits of working with Nextflow?
 
+
+
+nextflow run nf-core/rnaseq -bg -profile test -preview -with-dag foo.dot --outdir output_folder | dot -Tpng -o dag.png foo.dot
+
+
+
 ## part 3: nf-core
 
 If you are not really excited by Nextflow or programming generally, then the good news that still it will be working with Nexflow by using the developed pipelines at [nf-core](https://nf-co.re/). nf-core is a community effort to collect a curated set of analysis pipelines built using Nextflow. It provides highly automated and optimized pipelines that guarantee the reproducibility of results for their users. Single users profit from portable, documented, and easy-to-use workflows
