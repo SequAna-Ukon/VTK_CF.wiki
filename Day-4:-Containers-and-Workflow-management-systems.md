@@ -10,21 +10,39 @@ What if I told you there was a better way?!
 
 There is! It's called [Nextflow](https://www.nextflow.io/docs/latest/getstarted.html).
 
-> **Exercise**: I have written [this](https://github.com/SequAna-Ukon/VTK2023/blob/main/bostrom.nf) Nextflow script and its [config file](https://github.com/SequAna-Ukon/VTK2023/blob/main/nextflow.config)  that will do preprocessing step using fastp. Try to edit it in a way that it can perform the indexing and pseudo-alignment steps as well. What do you think? If you were to continue with bioinformatics, would you invest the time to learn Nextflow. What are some of the other benefits of working with Nextflow?
+### Running Nextflow script
 
 
+> **Exercise**: Install Nextflow and I have written [this](https://github.com/SequAna-Ukon/VTK2023/blob/main/bostrom/bostrom.nf) Nextflow script and its [config file](https://github.com/SequAna-Ukon/VTK2023/blob/main/bostrom/nextflow.config) that will do preprocessing step using fastp. Run it and try to edit it in a way that it can perform the indexing step as well. What do you think? If you were to continue with bioinformatics, would you invest the time to learn Nextflow. What are some of the other benefits of working with Nextflow?
 
-nextflow run nf-core/rnaseq -bg -profile test -preview -with-dag foo.dot --outdir output_folder | dot -Tpng -o dag.png foo.dot
+- You can run the nextflow script using:
 
+````bash
+nextflow run bostrom.nf
+````
+
+- Double check the other nextflow commands such as ````clean````, ````list```` and options such as ````-bg```` , ````-config```` and ````-resume````
+
+### nextflow Direct Acyclic Graph (DAG)
+
+Nextflow can implicitly modeled by a direct acyclic graph (DAG). You can generate a DAG without having to really run your pipeline script by using the ````-with-dag```` flag. It creates a file containing a DOT format representation of the DAG. You can use Graphviz to render the resulting ````.dot```` file.
+
+> **Exercise**: Install Graphviz tool and generate the DAG of your developed/edited bostrom.nf script.
+
+````bash
+
+nextflow run bostrom.nf -bg -profile test -preview -with-dag bostrom.dot --outdir bostrom_DAG
+dot -Tpng -o bostrom_dag.png bostrom.dot
+````
 
 
 ## part 3: nf-core
 
-If you are not really excited by Nextflow or programming generally, then the good news that still it will be working with Nexflow by using the developed pipelines at [nf-core](https://nf-co.re/). nf-core is a community effort to collect a curated set of analysis pipelines built using Nextflow. It provides highly automated and optimized pipelines that guarantee the reproducibility of results for their users. Single users profit from portable, documented, and easy-to-use workflows
+If you are not really excited by Nextflow or programming generally, then the good news is that still it will be working with Nexflow by using the developed pipelines at [nf-core](https://nf-co.re/). nf-core is a community effort to collect a curated set of analysis pipelines built using Nextflow. It provides highly automated and optimized pipelines that guarantee the reproducibility of results for their users. Single users profit from portable, documented, and easy-to-use workflows
 
 Sure, not all analysis pipelines are available but the good news is a bulk-RNASeq is available which can be used for our data. Then let's take a look at it. 
 
-> **Exercise** You will find that there is considerable documentation on nf-core [here](https://nf-co.re/docs/usage/introduction). Also, please read carefully documentation of the nf-core [rnaseq pipeline](https://nf-co.re/rnaseq/3.12.0)
+> **Exercise**: You will find that there is considerable documentation on nf-core [here](https://nf-co.re/docs/usage/introduction). Also, please read carefully documentation of the nf-core [rnaseq pipeline](https://nf-co.re/rnaseq/3.12.0)
 
 i believe that after reading the pipeline documentation, you can run it by yourself but here i will brief some hands-out
 
@@ -39,7 +57,7 @@ nextflow run nf-core/fetchngs  -profile mamba --input ids.csv --nf_core_pipeline
 
 > **Exercise** Try to download the Hela raw reads from the Böstrom et al 2017 study using fetching pipeline. you can use the list of accession numbers that I prepared ````ids.csv```` feel free to prepare your own file according to the documentation.
 
-- Anyway, I already downloaded the required data for the next task on Gitpod. So if run the nf-core/fetchngs on your Gitpod, make sure to clean all images ````nextflow clean -f```` and remove ````work```` and ````raw_reads```` directories before runing the following nexflow tasks, to safe the limited space.
+- Anyway, I already downloaded the required data for the next task on Gitpod. So if run the nf-core/fetchngs on your Gitpod, make sure to clean all images ````nextflow clean -f```` and remove ````work```` and ````raw_reads```` directories before running the following nexflow tasks, to safe the limited space.
 
 ````bash
 nextflow run nf-core/rnaseq -r 3.13.1 -profile singularity/mamba -bg --input raw_reads/samplesheet/samplesheet.csv --outdir bostrom_nfcore --genome GRCh38 --trimmer fastp --pseudo_aligner salmon --skip_alignment
@@ -51,3 +69,5 @@ nextflow run nf-core/rnaseq -r 3.13.1 -profile singularity/mamba -bg --input raw
 ````bash
 nextflow run nf-core/rnaseq -r 3.13.1 -c nextflow.config -profile docker --input Reference/raw_reads/samplesheet/samplesheet.csv --outdir bostrom_nfcore --fasta Reference/GRCh38.fa --gtf Reference/GRCh38.gtf -bg --trimmer fastp --pseudo_aligner salmon --skip_alignment
 ````
+
+> **Exercise**: While we wait let's try to generate the DAG graph for ````nf-core/fetchngs```` and ````nf-core/rnaseq```` pipelines.
