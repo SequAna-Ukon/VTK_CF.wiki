@@ -6,22 +6,21 @@
 - Make directory
 ````bash
 mkdir VTK
-mkdir CL_training_VTK
 ````
 - Navigate
 ````bash
 cd VTK
 pwd
 cd ../
-cd CL_training_VTK
+cd CL_VTK_data
 ls
 cd -
 pwd
 ````
 - Copy, paste and remove
 ````bash
-cp CL_training_VTK/Ceratodon_purpureus.fasta VTK/
-cp CL_BC_data/* CL_training_VTK/
+cp CL_VTK_data/Ceratodon_purpureus.fasta VTK/
+cp CL_VTK_data/* VTK/
 rm VTK/Ceratodon_purpureus.fasta
 rm VTK/
 rm -r VTK/
@@ -29,7 +28,7 @@ rm -r VTK/
 
 - navigate files (cat, head,tail)
 ````bash
-cd CL_training_VTK/
+cd CL_VTK_data/
 cat Dunaliella_salina.fasta
 head Dunaliella_salina.fasta
 cat Dunaliella_salina.fasta Ceratodon_purpureus.fasta Physcomitrium_patens.fasta
@@ -63,7 +62,7 @@ cut -f1,3 1kP_Sample_List.csv
 ## looping
 ````bash
 mkdir loop
-for i in `cat CL_BC_data/sp_list.txt`; do cp $i.fasta loop/;done
+for i in `cat CL_VTK_data/sp_list.txt`; do cp $i.fasta loop/;done
 ````
 ## create bash program
 
@@ -79,12 +78,12 @@ ls
 mkdir test_data
 cd test_data
 pwd
-cp ../CL_BC_data/sp_list.txt ./
+cp ../CL_VTK_data/sp_list.txt ./
 
 for i in `cat sp_list.txt`; 
 do 
-    cp ../CL_BC_data/$i.fasta ./
-    echo 'file is transfered';
+    cp ../CL_VTK_data/$i.fasta ./
+    echo 'file is transferred';
 done
 rm Physcomitrium_patens.fasta
 cd ../
