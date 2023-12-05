@@ -78,11 +78,11 @@ ls
 mkdir test_data
 cd test_data
 pwd
-cp ../CL_VTK_data/sp_list.txt ./
+cp /workspace/VTK2023/CL_VTK_data/sp_list.txt ./
 
 for i in `cat sp_list.txt`; 
 do 
-    cp ../CL_VTK_data/$i.fasta ./
+    cp /workspace/VTK2023/CL_VTK_data/$i.fasta ./
     echo 'file is transferred';
 done
 rm Physcomitrium_patens.fasta
