@@ -20,10 +20,10 @@ I've worked with each of these over the years. For ease of speed, I like fastp.
 > **Exercise**: Install fastp and run it on each of the samples. Set the quality threshold to 20. Think about where the outputs from running fastp will go.
 
 ```bash
-fastp  -q 20 -i [raw_reads].fastq.gz -o [clean_reads].fastq.gz
+fastp  -q 20 -i [raw_reads].fastq.gz -o [clean_reads].fastq.gz -h [raeds].html
 ````
 
-## Part 2: preparing the reference
+## Part 2: Preparing the reference
 
 > **Exercise**: Discuss: What do you think is the next step after pre-processing? It's important to have a good overview of what you are trying to achieve and how.
 
@@ -46,7 +46,7 @@ These can largely be categorized into two:
 We're going to go the pseudo-alignment route with [kallisto](https://pachterlab.github.io/kallisto/): it's fast and does exactly what we need. As we're working with Human data, there is a well-established set of transcripts to map to (the transcriptome).
 
 I've downloaded the Ensembl transcriptome (release 107) from [here](https://ftp.ensembl.org/pub/release-107/fasta/homo_sapiens/cdna/). 
-For emergencies, I've already downloaded the data we need. It's in the following directory on sequana: `/home/VTK/bostrom/reference/`
+For emergencies, I've already downloaded the data we need. It's in the following directory on Gitpod: `/workspace/VTK2023/bostrom/Reference/transcriptome`
 
 > **Exercise**: symlink the transcriptome into your directory structure somewhere. Look at the first 10 or so lines of the transcriptome using `zcat` piped into `head`.
 
@@ -54,7 +54,7 @@ We need to do some work on this reference before we use it.
 
 Later on, we're going to make a file that maps the transcript name to the gene name. Don't worry about what that means just now. But what we do need to do is remove the ".1" or ".X" that follows the Ensembl identifier.
 
-We're going to do this using [AWK](https://en.wikipedia.org/wiki/AWK). Even knowing about AWK makes you a next-level geek. AWK is sort of a programming language like R or Python. But it acts in a very special way, line by line. The command we're going to run is VERY simple but it gets the job done.
+We're going to do this using [AWK](https://en.wikipedia.org/wiki/AWK). Even knowing about AWK makes you a next-level geek. AWK is a programming language like R or Python. But it acts in a very special way, line by line. The command we're going to run is VERY simple but it gets the job done.
 
 > **Exercise**: In the directory where you have symlinked the reference file to, run the following awk command
 
@@ -82,7 +82,7 @@ Before we map or align, we index our reference.
 ````bash
 kallisto index -i Homo_sapiens.GRCh38.cdna.all.kallisto.index Homo_sapiens.GRCh38.cdna.all.short_name.fa
 ````
-
+- indexing may takes long time and requires a lot of resources, then i provided in the same location ```/workspace/VTK2023/bostrom/Reference/transcriptome/Homo_sapiens.GRCh38.cdna.all.kallisto.index```
 ## Part 3: pseudo-alignment with kallisto
 
 > **Exercise**: Now perform the pseudo-alignment following the kallisto documentation. Use 10 cores each time you run kallisto count. You'll need to specify some extra information to kallisto. See if you can figure out what these are. Don't be afraid to have a go running it.
@@ -90,6 +90,8 @@ kallisto index -i Homo_sapiens.GRCh38.cdna.all.kallisto.index Homo_sapiens.GRCh3
 ````bash
 kallisto quant -i [indexed_reference] -o [sample name] -t [10] --single -l 200 -s 30 clean_read
 ````
+- If Kallisto ends with "Illegal instruction" error, then downgrade to "Kallisto=0.46.2" OR install Kallisto from source ```https://github.com/pachterlab/kallisto/releases/tag/v0.50.1```. In both cases, the transcriptome needs to re-index.
+
 > **Exercise**: Group kallisto quant command outputs from all samples under one folder ````kallisto_out````
 
 ## Part 4: importing your data into R
@@ -110,11 +112,11 @@ We'll use this to import our data. As part of importing the data, we will collap
 
 You will find that there is considerable documentation on the above, both as part of the tximport documentation but also with the [DESEQ2](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html) program that we will use to do the differential expression analysis.
 
-I've created a file that contains the meta information for the samples [here](https://github.com/SequAna-Ukon/VTK2023/blob/main/bostrom_meta.csv). Also, i placed it on sequana `/home/VTK/bostrom/bostrom_meta.csv`.
+I've created a file that contains the meta information for the samples [here](https://github.com/SequAna-Ukon/VTK2023/blob/main/bostrom/bostrom_meta.csv). Also, i placed it on sequana `/home/VTK/bostrom/bostrom_meta.csv`.
 
 I generated it from [this](https://www.ncbi.nlm.nih.gov/Traces/study/?acc=PRJNA413699&o=acc_s%3Aa&s=SRR6150369,SRR6150370,SRR6150371,SRR6150372,SRR6150373,SRR6150374,SRR6150375,SRR6150376,SRR6150377,SRR6150378,SRR6150379,SRR6150380,SRR6150381,SRR6150382,SRR6150383,SRR6150384,SRR6150385,SRR6150386,SRR6150387,SRR6150388,SRR6150389). You'll notice that I combined the reads from the same sample.
 
-> **Exercise**: import your outputs from kallisto into R so that we can use DESeq2 to analyze them. If you're up for the challenge, have a go at doing it yourself following the [DESeq2 documentation](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html#input-data). Else I've created an R script [here](https://github.com/SequAna-Ukon/VTK2023/blob/main/bostrom.r) that contains all downstream analyses steps, including plotting. 
+> **Exercise**: import your outputs from kallisto into R so that we can use DESeq2 to analyze them. If you're up for the challenge, have a go at doing it yourself following the [DESeq2 documentation](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html#input-data). Else I've created an R script [here](https://github.com/SequAna-Ukon/VTK2023/blob/main/bostrom/bostrom.r) that contains all downstream analyses steps, including plotting. 
 
 Now it's time for us to create the DESeq2 object and perform the analysis.
 
