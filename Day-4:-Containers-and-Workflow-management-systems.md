@@ -60,7 +60,7 @@ nextflow run nf-core/fetchngs  -profile mamba --input ids.csv --nf_core_pipeline
 - Anyway, I already downloaded the required data for the next task on Gitpod. So if run the nf-core/fetchngs on your Gitpod, make sure to clean all images ````nextflow clean -f```` and remove ````work```` and ````raw_reads```` directories before running the following nexflow tasks, to safe the limited space.
 
 ````bash
-nextflow run nf-core/rnaseq -r 3.13.1 -profile singularity/mamba -bg --input raw_reads/samplesheet/samplesheet.csv --outdir bostrom_nfcore --genome GRCh38 --trimmer fastp --pseudo_aligner salmon --skip_alignment
+nextflow run nf-core/rnaseq -r 3.13.1 -profile [singularity/docker/mamba] --input raw_reads/samplesheet/samplesheet.csv --outdir bostrom_nfcore --genome GRCh38 --trimmer fastp --pseudo_aligner salmon --skip_alignment
 ````
 - This command will produce very big intermediate files, then it may not be possible to run on your laptop. To save time, you can skip the alignment step and avoid downloading the reference and the indexing steps by giving the pipeline its paths as follows:
 
