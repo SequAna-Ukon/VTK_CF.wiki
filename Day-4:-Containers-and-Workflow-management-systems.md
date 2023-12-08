@@ -31,7 +31,7 @@ Nextflow can implicitly modeled by a direct acyclic graph (DAG). You can generat
 
 ````bash
 
-nextflow run bostrom.nf -bg -profile test -preview -with-dag bostrom.dot --outdir bostrom_DAG
+nextflow run bostrom.nf -preview -with-dag bostrom.dot --outdir bostrom_DAG
 dot -Tpng -o bostrom_dag.png bostrom.dot
 ````
 
