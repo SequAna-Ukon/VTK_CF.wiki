@@ -8,7 +8,7 @@ If you don't yet have access to a Unix-based operating system i.e Windows, you c
 Primary, the whole practice should be performed on your own laptop but in case that it's not possible, We will use Gitpod for the practice based on this GitHub, you can start Gitpod using:
 
 ````bash
-gitpod.io/#https://github.com/SequAna-Ukon/VTK2023/
+gitpod.io/#https://github.com/SequAna-Ukon/VTK_CF/
 ````
 If somehow, all previous were failed, we can give you access to SequAna's computational server: sequana. connections details can be found [HERE.](https://github.com/SequAna-Ukon/VTK2023/wiki/Connecting-to-SequAna's-computational-server:-sequana)
 
