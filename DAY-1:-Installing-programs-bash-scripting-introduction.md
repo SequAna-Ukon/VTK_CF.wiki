@@ -119,7 +119,7 @@ That brings us to the end of the 'first day'. How long did it take us? Hopefully
 Don't forget to update your R to the version 4.1.2 using:
 
 ````bash
-mamba install -c conda-forge r-base=4.1.2
+mamba install conda-forge::r-base
 
 ````
  
