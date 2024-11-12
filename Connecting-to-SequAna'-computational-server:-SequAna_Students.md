@@ -31,8 +31,8 @@ We will cover that now.
 The most common way to do this is using [scp](https://linuxize.com/post/how-to-use-scp-command-to-securely-transfer-files/) (secure copy).
 
 ````bash
-scp [file] bio16840@134.34.130.216:
-scp bio16840@134.34.130.216:[file] ./
+scp [file] bio16100@134.34.130.216:
+scp bio16100@134.34.130.216:[file] ./
 ````
 
 
