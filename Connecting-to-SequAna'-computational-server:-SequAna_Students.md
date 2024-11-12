@@ -18,7 +18,7 @@ What are [ssh-keys](https://jumpcloud.com/blog/what-are-ssh-keys)?
 - I create an account for the course "bio16840" that we we all going to share, with different access keys off course. You can access the server using:
 
 ````bash
-ssh bio16840@134.34.130.216
+ssh bio16100@134.34.130.216
 ````
 
 
