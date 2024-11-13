@@ -5,12 +5,13 @@ See [here](https://rnabio.org/module-00-setup/0000/08/01/Unix/) for an excellent
 If you don't yet have access to a Unix-based operating system i.e Windows, you can install Windows Subsystem for Linux (WSL) according to the [THIS](https://ubuntu.com/tutorials/install-ubuntu-on-wsl2-on-windows-10#1-overview 
 ) tutorial. If you face some errors during installation, [HERE](https://appuals.com/wsl-register-distribution-error-0x80370102-on-windows-10/) are some troubleshooting tips. Another nice alternative is [Visual Studio Code](https://code.visualstudio.com/). 
 
-Primary, the whole practice should be performed on your own laptop but in case that it's not possible, We will use Gitpod for the practice based on this GitHub, you can start Gitpod using:
+Primary, the first part of the practice should be performed on your own laptop but in case that it's not possible, We will use Gitpod for the practice based on this GitHub, you can start Gitpod using:
 
 ````bash
 gitpod.io/#https://github.com/SequAna-Ukon/VTK_CF/
 ````
-If somehow, all previous were failed, we can give you access to SequAna's computational server: sequana. connections details can be found [HERE.](https://github.com/SequAna-Ukon/VTK2023/wiki/Connecting-to-SequAna's-computational-server:-sequana)
+
+While we will give you access to SequAna's computational server: sequana_student. connections details can be found [HERE.](https://github.com/SequAna-Ukon/VTK_CF/wiki/Connecting-to-SequAna'-computational-server:-SequAna_Students)
 
 ## Part 1: bash scripting introduction
 
@@ -22,7 +23,7 @@ Most of the Bioinformatician and computational servers run a Linux distribution:
 
 [What is Linux?](https://www.linux.com/what-is-linux/)
 
-The vast majority of bioinformatic programs run on Linux, although many can also be run on Windows or on Mac OS X.
+The vast majority of bioinformatic programs run on Linux, although many can also be run on Windows or Mac OS X.
 
 Mac OS X is Unix-based and therefore has many similarities to Linux distributions.
 The terminal app on Mac OS X offers the user a command line interface (CLI; terminal) very similar to that of Linux distributions.
@@ -31,7 +32,7 @@ The terminal app on Mac OS X offers the user a command line interface (CLI; term
 Try to figure out the use of each bash command in the given example.
  
 
-## Part 2: Some key sequence data formats - fasta, fastq, fastq.gz, sam and bam
+## Part 2: Some key sequence data formats - fasta, fastq, fastq.gz, sam, and bam
 
 There are a few key formats that you should be familiar with in the realm of computational biology.
 
@@ -116,7 +117,7 @@ Now you know where the data is, you can either work directly with that data, or 
 > **Exercise**: Create a directory structure in your directory to hold the data. Create symlinks to populate the directories with symlinks to the sequencing files.
 
 That brings us to the end of the 'first day'. How long did it take us? Hopefully, we didn't use up the full day because tomorrow we'll be doing some R in the latter day. So for the remainder of today, I'd like you to spend some time getting familiar with R. If we run out of time then you can do it at home. This means getting it installed on your system. 
-Don't forget to update your R to the version 4.1.2 using:
+Don't forget to update your R to version 4.1.2 using:
 
 ````bash
 mamba install conda-forge::r-base
