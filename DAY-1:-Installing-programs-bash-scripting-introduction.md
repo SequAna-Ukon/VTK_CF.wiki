@@ -103,7 +103,7 @@ java -jar ena-file-downloader.jar --accessions=[accession1],[accession2],.......
 
 Wow! Great work, you've now got real sequencing data in your home directory.
 
-For emergencies, I've already downloaded the data we need. It's in the following directory on sequana: `/home/VTK/bostrom/raw_reads`.
+For emergencies, I've already downloaded the data we need. It's in the following directory on sequana: `/home/bio16100/bostrom/raw_reads`.
 
 > **Exercise:** Go take a look at the data. How big is the data?
 
