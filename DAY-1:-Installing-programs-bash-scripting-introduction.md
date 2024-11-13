@@ -93,7 +93,7 @@ We will use this environment later on.
 ## Part 4: Fetching data, directory permissions, and working with symlinks
 Now it's time to get some data.
 
-> **Exercise:** Find where the data from Böstrom et al 2017 paper is deposited. Use the ENA File Downloader that you installed earlier to download a subset of data that represents HeLa (G1) cell samples from the Böstrom et al 2017 paper.
+> **Exercise:** Find where the data from Böstrom et al 2017 paper is deposited. Use the ENA File Downloader that you installed earlier to download a subset of data that represents HeLa (G1, S and G2) cell samples from the Böstrom et al 2017 paper.
 
 
 ````bash
