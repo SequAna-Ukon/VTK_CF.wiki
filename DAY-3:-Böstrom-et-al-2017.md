@@ -3,13 +3,30 @@ For Boström there is a single fastq file per sample.
 
 > **Exercise**: Open up the fastq file and have a look at it. Can you deduce the structure of the fastq format from this file? What is the /1 at the end of the reads? How about those quality scores, what use will we make of them?
 
+
+### Quality Control:
+The first step is always to assess the quality of the raw reads using tools like [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) to identify any issues needing attention.
+
+````bash
+fastqc [raw reads].fastq.gz
+````
+
+> **Exercise**: Make sure to install fastqc in your environment then download resulted .html files to your local computer and answer the following questions:
+
+A. How many reads are in the files?
+
+B. What are the average read lengths? What does this tell us about the quality?
+
+C. What is the average base quality and what accuracy do we expect?
+
+
 It's common practice to remove low-quality bases at the beginning and ends of reads and to check for and remove adapters?
 
 > **Exercise**: Discuss: Why are there still adapters in my sequences if the sequencing starts after the adapters?
 
 There are a couple of options for removing low-quality bases and adapters.
 
-> **Exercise**: Have a look at a couple of the options: [fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/), [fastp](https://github.com/OpenGene/fastp) and [trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic). Specifically, see if you can resolve any differences between the programs. Is one easier to use than the others? Do they all have the same functionality? Let's say you want to remove adapters and trim for quality score at the beginning and end of the read at a phred score of 20.
+> **Exercise**: Have a look at a couple of the options: [fastp](https://github.com/OpenGene/fastp) and [trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic). Specifically, see if you can resolve any differences between the programs. Is one easier to use than the others? Do they all have the same functionality? Let's say you want to remove adapters and trim for quality score at the beginning and end of the read at a phred score of 20.
 
 [What is a phred score?](https://en.wikipedia.org/wiki/Phred_quality_score)
 
