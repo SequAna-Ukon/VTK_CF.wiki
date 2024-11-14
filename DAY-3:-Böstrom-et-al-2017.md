@@ -1,4 +1,6 @@
 ## Part 1: preprocessing:
+- We will switch to work on SequAna's server starting from this step.
+
 For Boström there is a single fastq file per sample.
 
 > **Exercise**: Open up the fastq file and have a look at it. Can you deduce the structure of the fastq format from this file? What is the /1 at the end of the reads? How about those quality scores, what use will we make of them?
@@ -63,7 +65,7 @@ These can largely be categorized into two:
 We're going to go the pseudo-alignment route with [kallisto](https://pachterlab.github.io/kallisto/): it's fast and does exactly what we need. As we're working with Human data, there is a well-established set of transcripts to map to (the transcriptome).
 
 I've downloaded the Ensembl transcriptome (release 107) from [here](https://ftp.ensembl.org/pub/release-107/fasta/homo_sapiens/cdna/). 
-For emergencies, I've already downloaded the data we need. It's in the following directory on Gitpod: `/workspace/VTK2023/bostrom/Reference/transcriptome`
+For emergencies, I've already downloaded the data we need. It's in the following directory on Gitpod: `/home/VTK2023/bio16100/Reference/transcriptome`
 
 > **Exercise**: symlink the transcriptome into your directory structure somewhere. Look at the first 10 or so lines of the transcriptome using `zcat` piped into `head`.
 
