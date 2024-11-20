@@ -57,14 +57,14 @@ nextflow run nf-core/fetchngs  -profile mamba --input ids.csv --nf_core_pipeline
 
 > **Exercise** Try to download the Hela raw reads from the Böstrom et al. 2017 study using the fetching pipeline. You can use the list of accession numbers that I prepared: ````ids.csv. Feel free to prepare your own file according to the documentation.
 
-- Anyway, I already downloaded the required data for the next task on Gitpod. So if run the nf-core/fetchngs on your Gitpod, make sure to clean all images ````nextflow clean -f```` and remove ````work```` and ````raw_reads```` directories before running the following nexflow tasks, to safe the limited space.
+- Anyway, I already downloaded the required data for the next task on the server. So if run the nf-core/fetchngs on your directory, make sure to clean all images ````nextflow clean -f```` and remove ````work```` and ````raw_reads```` directories before running the following nexflow tasks, to save the limited space.
 
 ````bash
 nextflow run nf-core/rnaseq -r 3.17.0 -profile [singularity/docker/mamba] --input /home/bio16100/bostrom/Reference/raw_reads/samplesheet/samplesheet.csv --outdir bostrom_nfcore --genome GRCh38 --trimmer fastp --pseudo_aligner kallisto --kallisto_quant_fraglen 200 --kallisto_quant_fraglen_sd 30 --skip_alignment
 ````
 - This command will produce massive intermediate files, so running on your laptop may not be possible. To save time, you can skip the alignment step and avoid downloading the reference and the indexing steps by giving the pipeline its paths as follows:
 
-- Still, this example may be challenging to do on a laptop, so I already set and tested it on Gitpod
+- Still, this example may be challenging to do on a laptop, so I already set and tested it on SequAna's server.
 
 ````bash
 nextflow run nf-core/rnaseq -r 3.17.0 -c nextflow.config -profile docker --input  /home/bio16100/bostrom/Reference/raw_reads/samplesheet/samplesheet.csv --outdir bostrom_nfcore --fasta  /home/bio16100/bostrom/Reference/GRCh38.fa --gtf  /home/bio16100/bostrom/Reference/GRCh38.gtf --trimmer fastp --pseudo_aligner kallisto --kallisto_quant_fraglen 200   --kallisto_quant_fraglen_sd 30 --kallisto_index  /home/bio16100/bostrom/Reference/transcriptome/Homo_sapiens.GRCh38.cdna.all.kallisto.index --skip_alignment
