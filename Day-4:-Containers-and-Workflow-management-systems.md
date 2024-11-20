@@ -25,7 +25,7 @@ nextflow run bostrom.nf
 
 ### nextflow Direct Acyclic Graph (DAG)
 
-Nextflow can implicitly modeled by a direct acyclic graph (DAG). You can generate a DAG without having to really run your pipeline script by using the ````-with-dag```` flag. It creates a file containing a DOT format representation of the DAG. You can use Graphviz to render the resulting ````.dot```` file.
+Nextflow can implicitly modeled by a direct acyclic graph (DAG). You can generate a DAG without having to run your pipeline script by using the ````-with-dag```` flag. It creates a file containing a DOT format representation of the DAG. Graphviz can render the resulting ````.dot```` file.
 
 > **Exercise**: Install Graphviz tool and generate the DAG of your developed/edited bostrom.nf script.
 
@@ -38,11 +38,11 @@ dot -Tpng -o bostrom_dag.png bostrom.dot
 
 ## part 3: nf-core
 
-If you are not really excited by Nextflow or programming generally, then the good news is that still it will be working with Nexflow by using the developed pipelines at [nf-core](https://nf-co.re/). nf-core is a community effort to collect a curated set of analysis pipelines built using Nextflow. It provides highly automated and optimized pipelines that guarantee the reproducibility of results for their users. Single users profit from portable, documented, and easy-to-use workflows
+If you are not generally excited by Nextflow or programming, then the good news is that it will still be working with Nexflow by using the developed pipelines at [nf-core](https://nf-co.re/). nf-core is a community effort to collect a curated set of analysis pipelines built using Nextflow. It provides highly automated and optimized pipelines that guarantee the reproducibility of results for their users. Single users profit from portable, documented, and easy-to-use workflows
 
-Sure, not all analysis pipelines are available but the good news is a bulk-RNASeq is available which can be used for our data. Then let's take a look at it. 
+Sure, not all analysis pipelines are available, but the good news is that bulk RNASeq is available, which can be used for our data. Then, let's take a look at it. 
 
-> **Exercise**: You will find that there is considerable documentation on nf-core [here](https://nf-co.re/docs/usage/introduction). Also, please read carefully documentation of the nf-core [rnaseq pipeline](https://nf-co.re/rnaseq/3.12.0)
+> **Exercise**: You will find that there is considerable documentation on nf-core [here](https://nf-co.re/docs/usage/introduction). Also, please read carefully documentation of the nf-core [rnaseq pipeline](https://nf-co.re/rnaseq/3.17.0/)
 
 i believe that after reading the pipeline documentation, you can run it by yourself but here i will brief some hands-out
 
@@ -55,14 +55,14 @@ nextflow run nf-core/fetchngs  -profile mamba --input ids.csv --nf_core_pipeline
 
 - Did you notice that we can use the conda package management system by using the flag ````-profile mamba````, which is another advantage of using Nextflow. 
 
-> **Exercise** Try to download the Hela raw reads from the Böstrom et al 2017 study using fetching pipeline. you can use the list of accession numbers that I prepared ````ids.csv```` feel free to prepare your own file according to the documentation.
+> **Exercise** Try to download the Hela raw reads from the Böstrom et al. 2017 study using the fetching pipeline. You can use the list of accession numbers that I prepared: ````ids.csv. Feel free to prepare your own file according to the documentation.
 
 - Anyway, I already downloaded the required data for the next task on Gitpod. So if run the nf-core/fetchngs on your Gitpod, make sure to clean all images ````nextflow clean -f```` and remove ````work```` and ````raw_reads```` directories before running the following nexflow tasks, to safe the limited space.
 
 ````bash
 nextflow run nf-core/rnaseq -r 3.17.0 -profile [singularity/docker/mamba] --input raw_reads/samplesheet/samplesheet.csv --outdir bostrom_nfcore --genome GRCh38 --trimmer fastp --pseudo_aligner salmon --skip_alignment
 ````
-- This command will produce very big intermediate files, then it may not be possible to run on your laptop. To save time, you can skip the alignment step and avoid downloading the reference and the indexing steps by giving the pipeline its paths as follows:
+- This command will produce massive intermediate files, so running on your laptop may not be possible. To save time, you can skip the alignment step and avoid downloading the reference and the indexing steps by giving the pipeline its paths as follows:
 
 - Still, this example may be challenging to do on a laptop, so I already set and tested it on Gitpod
 
