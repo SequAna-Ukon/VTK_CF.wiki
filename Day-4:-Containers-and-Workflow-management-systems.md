@@ -60,14 +60,14 @@ nextflow run nf-core/fetchngs  -profile mamba --input ids.csv --nf_core_pipeline
 - Anyway, I already downloaded the required data for the next task on Gitpod. So if run the nf-core/fetchngs on your Gitpod, make sure to clean all images ````nextflow clean -f```` and remove ````work```` and ````raw_reads```` directories before running the following nexflow tasks, to safe the limited space.
 
 ````bash
-nextflow run nf-core/rnaseq -r 3.17.0 -profile [singularity/docker/mamba] --input raw_reads/samplesheet/samplesheet.csv --outdir bostrom_nfcore --genome GRCh38 --trimmer fastp --pseudo_aligner salmon --skip_alignment
+nextflow run nf-core/rnaseq -r 3.17.0 -profile [singularity/docker/mamba] --input raw_reads/samplesheet/samplesheet.csv --outdir bostrom_nfcore --genome GRCh38 --trimmer fastp --pseudo_aligner kallisto --kallisto_quant_fraglen 200   --kallisto_quant_fraglen_sd 30 --skip_alignment
 ````
 - This command will produce massive intermediate files, so running on your laptop may not be possible. To save time, you can skip the alignment step and avoid downloading the reference and the indexing steps by giving the pipeline its paths as follows:
 
 - Still, this example may be challenging to do on a laptop, so I already set and tested it on Gitpod
 
 ````bash
-nextflow run nf-core/rnaseq -r 3.17.0 -c nextflow.config -profile docker --input Reference/raw_reads/samplesheet/samplesheet.csv --outdir bostrom_nfcore --fasta Reference/GRCh38.fa --gtf Reference/GRCh38.gtf --trimmer fastp --pseudo_aligner salmon --salmon_index Reference/salmon/ --skip_alignment
+nextflow run nf-core/rnaseq -r 3.17.0 -c nextflow.config -profile docker --input  /home/bio16100/bostrom/Reference/raw_reads/samplesheet/samplesheet.csv --outdir bostrom_nfcore --fasta  /home/bio16100/bostrom/Reference/GRCh38.fa --gtf  /home/bio16100/bostrom/Reference/GRCh38.gtf --trimmer fastp --pseudo_aligner kallisto --kallisto_quant_fraglen 200   --kallisto_quant_fraglen_sd 30 --kallisto_index  /home/bio16100/bostrom/Reference/transcriptome/Homo_sapiens.GRCh38.cdna.all.kallisto.index --skip_alignment
 ````
 
 > **Exercise**: While we wait let's try to generate the DAG graph for ````nf-core/fetchngs```` and ````nf-core/rnaseq```` pipelines.
