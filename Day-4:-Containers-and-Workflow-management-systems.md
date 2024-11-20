@@ -67,7 +67,7 @@ nextflow run nf-core/rnaseq -r 3.17.0 -profile [singularity/docker/mamba] --inpu
 - Still, this example may be challenging to do on a laptop, so I already set and tested it on Gitpod
 
 ````bash
-nextflow run nf-core/rnaseq -r 3.17.0 -c nextflow.config -profile docker --input Reference/raw_reads/samplesheet/samplesheet.csv --outdir bostrom_nfcore --fasta Reference/GRCh38.fa --gtf Reference/GRCh38.gtf --trimmer fastp --pseudo_aligner salmon --skip_alignment
+nextflow run nf-core/rnaseq -r 3.17.0 -c nextflow.config -profile docker --input Reference/raw_reads/samplesheet/samplesheet.csv --outdir bostrom_nfcore --fasta Reference/GRCh38.fa --gtf Reference/GRCh38.gtf --trimmer fastp --pseudo_aligner salmon --salmon_index Reference/salmon/ --skip_alignment
 ````
 
 > **Exercise**: While we wait let's try to generate the DAG graph for ````nf-core/fetchngs```` and ````nf-core/rnaseq```` pipelines.
