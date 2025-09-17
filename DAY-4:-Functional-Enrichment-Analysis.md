@@ -145,3 +145,6 @@ dev.off()
 - Performed GO Biological Process enrichment for unique and redundant DEGs.
 - Performed KEGG pathway enrichment for the same sets.
 - Saved results as tables and plots for interpretation.
+
+> **Exercise**: I created an R script [here](https://github.com/SequAna-Ukon/VTK_CF/blob/main/bostrom/bostrom_GSEA.R) that contains all Functional Enrichment Analysis steps, including plotting. Run it and download the outputs, and compare them with the results in the article.
+ 
