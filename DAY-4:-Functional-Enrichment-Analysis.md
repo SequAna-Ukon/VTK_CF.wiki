@@ -134,12 +134,12 @@ dotplot(ekegg_redundant, showCategory = 20, title = "KEGG Enrichment (Redundant)
 dev.off()
 ````
 
-📊 **Outputs**
+## 📊 **Outputs**
 
 - Tables: CSV files for GO & KEGG enriched terms
 - Plots: barplots + dotplots as PDF
 
-✅ **Summary**
+## ✅ **Summary**
 
 - We mapped Ensembl IDs → Entrez IDs for compatibility.
 - Performed GO Biological Process enrichment for unique and redundant DEGs.
