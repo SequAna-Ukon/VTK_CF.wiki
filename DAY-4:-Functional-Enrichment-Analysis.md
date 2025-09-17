@@ -1,2 +1,19 @@
-[topGO](https://bioconductor.org/packages/release/bioc/html/topGO.html)
-topGO is a popular R Bioconductor package that provides tools for testing GO terms while accounting for the topology of the GO graph. Different test statistics and different methods for eliminating local similarities and dependencies between GO terms can be implemented and applied. I find [THIS](https://github.com/lyijin/topGO_pipeline/tree/master?tab=readme-ov-file) pipeline with ready-to-use scripts but I never try it.
+## Overview
+
+Functional enrichment analysis is a key step after identifying differentially expressed genes (DEGs).
+Instead of looking at individual genes, we ask:
+
+- Are certain biological processes overrepresented in DEGs?
+
+- Do DEGs cluster into known molecular pathways?
+
+Two widely used approaches are:
+
+- Gene Ontology (GO) Enrichment → groups genes by biological process (BP), molecular function (MF), or cellular component (CC).
+
+- KEGG Pathway Enrichment → groups genes into molecular pathways (e.g., signaling, metabolism).
+
+In this hands-on tutorial, we use DESeq2-derived DEGs (Ensembl IDs) and run GO and KEGG enrichment separately for two gene sets:
+
+- ```sig_genes_unique``` → non-redundant DEGs across comparisons
+- ```sig_genes_redundant``` → redundant DEGs (from multiple comparisons)
