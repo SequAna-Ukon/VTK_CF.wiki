@@ -17,3 +17,21 @@ In this hands-on tutorial, we use DESeq2-derived DEGs (Ensembl IDs) and run GO a
 
 - ```sig_genes_unique``` → non-redundant DEGs across comparisons
 - ```sig_genes_redundant``` → redundant DEGs (from multiple comparisons)
+
+## Libraries Used
+
+We rely on the Bioconductor ecosystem for enrichment analysis:
+
+<html>
+<body>
+<!--StartFragment--><html><head></head><body>
+Package | Purpose
+-- | --
+clusterProfiler | Core enrichment analysis (GO, KEGG, GSEA, etc.)
+org.Hs.eg.db | Human gene annotation database (maps Ensembl ↔ Entrez IDs ↔ Symbols)
+enrichplot | Visualization of enrichment results (barplots, dotplots)
+tidyverse | General data handling (optional, for preprocessing)
+
+</body></html><!--EndFragment-->
+</body>
+</html>
