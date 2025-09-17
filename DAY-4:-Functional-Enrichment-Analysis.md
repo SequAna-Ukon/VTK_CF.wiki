@@ -28,3 +28,34 @@ We rely on the Bioconductor ecosystem for enrichment analysis:
 |org.Hs.eg.db|	Human gene annotation database (maps Ensembl ↔ Entrez IDs ↔ Symbols)|
 |enrichplot|	Visualization of enrichment results (barplots, dotplots)|
 |tidyverse|	General data handling (optional, for preprocessing)|
+
+Install the packages:
+````r
+# CRAN
+install.packages("tidyverse")
+
+# Bioconductor
+if (!requireNamespace("BiocManager", quietly = TRUE))
+    install.packages("BiocManager")
+
+BiocManager::install(c("clusterProfiler", "org.Hs.eg.db", "enrichplot"))
+
+````
+
+## Input Data
+
+You need two gene lists (Ensembl IDs, one per line), we already have the list from the previous analysis:
+Example:
+````
+ENSG00000000460
+ENSG00000003393
+ENSG00000003989
+ENSG00000004399
+...
+````
+
+⚡ Step 1. Load Libraries
+````r
+sig_genes_unique <- read.table("sig_genes_unique.txt", stringsAsFactors = FALSE)[,1]
+sig_genes_redundant <- read.table("sig_genes_redundant.txt", stringsAsFactors = FALSE)[,1]
+````
