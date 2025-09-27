@@ -5,13 +5,12 @@ See [here](https://rnabio.org/module-00-setup/0000/08/01/Unix/) for an excellent
 If you don't yet have access to a Unix-based operating system i.e Windows, you can install Windows Subsystem for Linux (WSL) according to the [THIS](https://ubuntu.com/tutorials/install-ubuntu-on-wsl2-on-windows-10#1-overview 
 ) tutorial. If you face some errors during installation, [HERE](https://appuals.com/wsl-register-distribution-error-0x80370102-on-windows-10/) are some troubleshooting tips. Another nice alternative is [Visual Studio Code](https://code.visualstudio.com/). 
 
-Primary, the first part of the practice should be performed on your own laptop but in case that it's not possible, We will use Gitpod for the practice based on this GitHub, you can start Gitpod using:
+Primary, the first part of the practice should be performed on your own laptop but in case that it's not possible, We will use Gitpod for the practice based on this Codespaces, you can start Codespaces using:
 
-````bash
-gitpod.io/#https://github.com/SequAna-Ukon/VTK_CF/
-````
+[![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?repo=SequAna-Ukon/VTK_CF&ref=main)
 
-While we will give you access to SequAna's computational server: sequana_student. connections details can be found [HERE.](https://github.com/SequAna-Ukon/VTK_CF/wiki/Connecting-to-SequAna'-computational-server:-SequAna_Students)
+
+While we will give you access to SequAna's computational server: sequana_student. Connection details can be found [HERE.](https://github.com/SequAna-Ukon/VTK_CF/wiki/Connecting-to-SequAna'-computational-server:-SequAna_Students)
 
 ## Part 1: bash scripting introduction
 
