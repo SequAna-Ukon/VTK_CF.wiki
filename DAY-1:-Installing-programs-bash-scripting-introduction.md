@@ -94,7 +94,7 @@ We will use this environment later on.
 Now it's time to get some data.
 
 > **Exercise:** Find where the data from Böstrom et al 2017 paper is deposited. Use the ENA File Downloader that you installed earlier to download a subset of data that represents HeLa (G1, S and G2) cell samples from the Böstrom et al 2017 paper.
-
+You can find the sequencing reads details [Here](https://www.ncbi.nlm.nih.gov/Traces/study/?acc=PRJNA413699&o=acc_s%3Aa&s=SRR6150369,SRR6150370,SRR6150371,SRR6150372,SRR6150373,SRR6150374,SRR6150375,SRR6150376,SRR6150377,SRR6150378,SRR6150379,SRR6150380,SRR6150381,SRR6150382,SRR6150383,SRR6150384,SRR6150385,SRR6150386,SRR6150387,SRR6150388,SRR6150389).
 
 ````bash
 java -jar ena-file-downloader.jar --accessions=[accession1],[accession2],..........  --format=READS_FASTQ --location=./ --protocol=FTP --asperaLocation=null --email=[your_email]
