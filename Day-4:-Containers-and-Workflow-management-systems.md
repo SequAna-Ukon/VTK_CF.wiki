@@ -50,7 +50,8 @@ Let's start from the very beginning using nf-core. We can use a pipeline line ca
 
 
 ````bash
-nextflow run nf-core/fetchngs  -profile mamba --input ids.csv --nf_core_pipeline rnaseq  --outdir raw_reads
+nextflow run nf-core/fetchngs -r 1.12.0  -profile mamba --input ids.csv --nf_core_pipeline rnaseq  --outdir raw_reads --download_method aspera
+
 ````
 
 - Did you notice that we can use the conda package management system by using the flag ````-profile mamba````, which is another advantage of using Nextflow. 
