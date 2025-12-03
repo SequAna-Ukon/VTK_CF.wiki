@@ -46,7 +46,7 @@ Sure, not all analysis pipelines are available, but the good news is that bulk R
 
 i believe that after reading the pipeline documentation, you can run it by yourself but here i will brief some hands-out
 
-Let's start from the very beginning using nf-core. We can use a pipeline line called [fetching](https://nf-co.re/fetchngs/1.10.0) to download the raw data from GeneBank. One advantage of using this pipeline is that it will prepare the metadata file for us after activating the falg ````--nf_core_pipeline rnaseq````
+Let's start from the very beginning using nf-core. We can use a pipeline line called [fetching](https://nf-co.re/fetchngs/1.12.0) to download the raw data from GeneBank. One advantage of using this pipeline is that it will prepare the metadata file for us after activating the falg ````--nf_core_pipeline rnaseq````
 
 
 ````bash
