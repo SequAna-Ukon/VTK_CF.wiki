@@ -1,6 +1,6 @@
 ## part 1: Containers
 
-Example commands and materials are available [here](https://training.nextflow.io/basic_training/containers/).
+Example commands and materials are available [here](https://training.nextflow.io/latest/hello_nextflow/05_hello_containers/#0-warmup-run-hello-containersnf).
 
 
 ## part 2: Nextflow!
