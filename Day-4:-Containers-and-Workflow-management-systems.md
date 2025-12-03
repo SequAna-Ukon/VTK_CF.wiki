@@ -55,7 +55,7 @@ nextflow run nf-core/fetchngs  -profile mamba --input ids.csv --nf_core_pipeline
 
 - Did you notice that we can use the conda package management system by using the flag ````-profile mamba````, which is another advantage of using Nextflow. 
 
-> **Exercise** Try to download the Hela raw reads from the Böstrom et al. 2017 study using the fetching pipeline. You can use the list of accession numbers that I prepared: ````ids.csv. Feel free to prepare your own file according to the documentation.
+> **Exercise** Try to download the Hela raw reads from the Böstrom et al. 2017 study using the fetching pipeline. You can use the list of accession numbers that I prepared: ```ids.csv```. Feel free to prepare your own file according to the documentation.
 
 - Anyway, I already downloaded the required data for the next task on the server. So if run the nf-core/fetchngs on your directory, make sure to clean all images ````nextflow clean -f```` and remove ````work```` and ````raw_reads```` directories before running the following nexflow tasks, to save the limited space.
 
