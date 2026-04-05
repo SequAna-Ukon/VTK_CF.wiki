@@ -58,8 +58,10 @@ ENSG00000004399
 
 ⚡ Step 1. Load Libraries
 ````r
-sig_genes_unique <- read.table("sig_genes_unique.txt", stringsAsFactors = FALSE)[,1]
-sig_genes_redundant <- read.table("sig_genes_redundant.txt", stringsAsFactors = FALSE)[,1]
+library(clusterProfiler)
+library(enrichplot)
+library(ggplot2)
+library(org.Hs.eg.db)
 ````
 ⚡ Step 2. Load Genes
 ````r
