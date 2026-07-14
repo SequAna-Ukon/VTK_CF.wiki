@@ -1,20 +1,245 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Student Project: RNA-seq Analysis of UV-Induced Cell Apoptosis</h1><h2>Project Overview</h2><p>For your final project, you will independently analyze an RNA-seq dataset generated during the <strong>VTK 2024 practical course</strong>. The objective is to apply the complete RNA-seq workflow that you learned throughout this practical course to investigate the transcriptional response of <strong>HeLa Kyoto wild-type (WT) cells</strong> following UV-induced DNA damage.</p><p>Unlike the guided exercises based on <strong>Boström et al. (2017)</strong>, this project is designed to give you the opportunity to perform the analysis independently. You are encouraged to consult software documentation, online resources, and the course materials whenever necessary.</p><p>The aim is <strong>not</strong> simply to obtain a list of differentially expressed genes, but to demonstrate that you understand each stage of an RNA-seq analysis workflow—from raw sequencing reads to biological interpretation.</p><hr><h1>Experimental Design</h1><h2>Biological Question</h2><p>How does UV-induced DNA damage alter gene expression in HeLa cells over time, and which biological pathways are associated with the cellular response and apoptosis?</p><hr><h2>Experimental Setup</h2><p>At the beginning of each VTK practical week, <strong>5 × 10⁶ HeLa Kyoto WT cells</strong> were seeded into a Petri dish containing <strong>5 mL growth medium</strong> and cultured for <strong>24 hours</strong>.</p><p>Cells were then exposed to <strong>20 mJ UV irradiation</strong> to induce DNA damage.</p><p>Samples were collected at:</p><ul><li><p><strong>0 hours (Control)</strong></p></li><li><p><strong>1 hour</strong></p></li><li><p><strong>3 hours</strong></p></li></ul><p>Each condition contains <strong>three independent biological replicates</strong>, giving a total of <strong>9 RNA samples</strong>.</p><p>After harvesting, cells were lysed directly on the culture dish using:</p><ul><li><p>300 μL Milli-Q water</p></li><li><p>followed by an additional 100 μL wash</p></li></ul><p>The lysates were combined, immediately snap-frozen in liquid nitrogen, and stored at <strong>−80°C</strong> before RNA extraction and sequencing.</p><hr><h2>Experimental Design</h2>
-Time Point | Treatment | Biological Replicates
--- | -- | --
-0 h | Control | 3
-1 h | UV-treated | 3
-3 h | UV-treated | 3
+# Student Project: RNA-seq Analysis of UV-Induced Cell Apoptosis
 
-<hr><h2>Sequencing Data</h2><p>The RNA-seq data are paired-end Illumina FASTQ files.</p><p>Example filenames:</p><pre><code>T0_MAZP0_1.fastq.gz
+## Project Overview
+
+For your final project, you will independently analyze an RNA-seq dataset generated during the **VTK 2024 practical course**. The objective is to apply the complete RNA-seq workflow that you learned throughout this practical course to investigate the transcriptional response of **HeLa Kyoto wild-type (WT) cells** following UV-induced DNA damage.
+
+Unlike the guided exercises based on **Boström et al. (2017)**, this project is designed to give you the opportunity to perform the analysis independently. You are encouraged to consult software documentation, online resources, and the course materials whenever necessary.
+
+The aim is **not** simply to obtain a list of differentially expressed genes, but to demonstrate that you understand each stage of an RNA-seq analysis workflow—from raw sequencing reads to biological interpretation.
+
+---
+
+# Experimental Design
+
+## Biological Question
+
+**How does UV-induced DNA damage alter gene expression in HeLa cells over time, and which biological pathways are associated with the cellular response and apoptosis?**
+
+---
+
+## Experimental Setup
+
+At the beginning of each VTK practical week:
+
+- **5 × 10⁶ HeLa Kyoto WT cells** were seeded in a Petri dish containing **5 mL growth medium**.
+- Cells were cultured for **24 hours**.
+- Cells were exposed to **20 mJ UV irradiation** to induce DNA damage.
+- Samples were harvested at:
+  - **0 hours (Control)**
+  - **1 hour**
+  - **3 hours**
+- Each condition contains **three biological replicates**, resulting in **9 RNA samples**.
+
+After harvesting:
+
+1. Cells were lysed directly on the dish using **300 μL Milli-Q water**.
+2. The lysate was transferred into a microcentrifuge tube.
+3. The plate was rinsed with an additional **100 μL Milli-Q water**, which was added to the same tube.
+4. Samples were immediately snap-frozen in liquid nitrogen.
+5. Samples were stored at **−80°C** until RNA extraction and sequencing.
+
+---
+
+## Experimental Design
+
+| Condition | Time | Biological Replicates |
+|-----------|------|----------------------:|
+| Control | 0 h | 3 |
+| UV-treated | 1 h | 3 |
+| UV-treated | 3 h | 3 |
+
+**Total samples:** 9
+
+---
+
+## Sample Metadata
+
+| Sample | Cell Type | Time | Replicate |
+|---------|-----------|------|----------:|
+| 0h_Rep1 | HeLa Kyoto WT | 0 h | 1 |
+| 0h_Rep2 | HeLa Kyoto WT | 0 h | 2 |
+| 0h_Rep3 | HeLa Kyoto WT | 0 h | 3 |
+| 1h_Rep1 | HeLa Kyoto WT | 1 h | 1 |
+| 1h_Rep2 | HeLa Kyoto WT | 1 h | 2 |
+| 1h_Rep3 | HeLa Kyoto WT | 1 h | 3 |
+| 3h_Rep1 | HeLa Kyoto WT | 3 h | 1 |
+| 3h_Rep2 | HeLa Kyoto WT | 3 h | 2 |
+| 3h_Rep3 | HeLa Kyoto WT | 3 h | 3 |
+
+---
+
+## Raw Sequencing Data
+
+The sequencing data are paired-end Illumina FASTQ files.
+
+Example:
+
+```bash
+ls VTK2024-RNAseq/*.fastq.gz
+```
+
+```
+T0_MAZP0_1.fastq.gz
 T0_MAZP0_2.fastq.gz
+T0_PF0h_1.fastq.gz
+T0_PF0h_2.fastq.gz
+T0_SH0_1.fastq.gz
+T0_SH0_2.fastq.gz
 
+T1_Lh1_1.fastq.gz
+T1_Lh1_2.fastq.gz
+T1_MK1h_1.fastq.gz
+T1_MK1h_2.fastq.gz
 T1_MW1h_1.fastq.gz
 T1_MW1h_2.fastq.gz
 
+T3_IA03_1.fastq.gz
+T3_IA03_2.fastq.gz
+T3_JL3h_1.fastq.gz
+T3_JL3h_2.fastq.gz
 T3_SP3_1.fastq.gz
 T3_SP3_2.fastq.gz
-</code></pre><p>Each sample contains two FASTQ files representing:</p><ul><li><p>Read 1 (R1)</p></li><li><p>Read 2 (R2)</p></li></ul><hr><h1>Project Workflow</h1><p>You should perform the complete RNA-seq workflow covered during the practical sessions.</p><h2>1. Data Pre-processing</h2><ul><li><p>Organize your project directory.</p></li><li><p>Inspect the raw FASTQ files.</p></li><li><p>Perform quality control using <strong>FastQC</strong>.</p></li><li><p>Assess sequencing quality.</p></li><li><p>Remove adapters and low-quality bases using <strong>fastp</strong>.</p></li><li><p>Verify that trimming improved sequence quality.</p></li></ul><hr><h2>2. Reference Preparation</h2><ul><li><p>Obtain the appropriate reference transcriptome.</p></li><li><p>Build (or use) the Kallisto index.</p></li><li><p>Understand why transcriptome indexing is required.</p></li></ul><hr><h2>3. Transcript Quantification</h2><p>Use <strong>Kallisto</strong> to quantify transcript abundance for every sample.</p><p>After quantification:</p><ul><li><p>Inspect the output files.</p></li><li><p>Understand TPM and estimated counts.</p></li><li><p>Organize all outputs into a single directory.</p></li></ul><hr><h2>4. Differential Expression Analysis</h2><p>Using <strong>R</strong> and <strong>DESeq2</strong>:</p><ul><li><p>Import transcript abundances using <strong>tximport</strong>.</p></li><li><p>Convert transcript counts to gene counts.</p></li><li><p>Create the DESeq2 dataset.</p></li><li><p>Perform normalization.</p></li><li><p>Identify differentially expressed genes.</p></li></ul><p>Generate standard visualizations including:</p><ul><li><p>PCA plot</p></li><li><p>Sample distance heatmap</p></li><li><p>MA plot</p></li><li><p>Volcano plot</p></li><li><p>Heatmap of selected genes</p></li></ul><hr><h2>5. Functional Enrichment Analysis</h2><p>Using the methods covered during the practical:</p><ul><li><p>Gene Ontology (GO) enrichment</p></li><li><p>KEGG pathway enrichment</p></li><li><p>Visualization of enriched pathways</p></li><li><p>Interpretation of enriched biological processes</p></li></ul><hr><h2>6. Biological Interpretation</h2><p>Interpret your findings.</p><p>Consider questions such as:</p><ul><li><p>Which genes respond to UV treatment?</p></li><li><p>Which pathways are activated or repressed?</p></li><li><p>Are apoptosis-related pathways enriched?</p></li><li><p>How do responses differ between 1 h and 3 h?</p></li><li><p>Do your findings agree with current biological knowledge?</p></li></ul><hr><h1>Using Nextflow (Optional)</h1><p>During the practical sessions, each analysis step was performed manually to help you understand the underlying methods and software.</p><p>Since you are now familiar with <strong>Nextflow</strong> and workflow management systems, you are encouraged to perform your project using an appropriate <strong>Nextflow RNA-seq pipeline</strong> (for example, an <strong>nf-core</strong> workflow) if you wish. Workflow management systems improve reproducibility, scalability, and automation, and are widely used in modern bioinformatics research.</p><p>Whether you perform the analysis manually or with Nextflow, you should understand every stage of the workflow and be able to explain and interpret your results.</p><hr><h1>Deliverables</h1><p>Submit the following:</p><ul><li><p>Organized project directory</p></li><li><p>Analysis scripts (R scripts or R Markdown)</p></li><li><p>Generated figures</p></li><li><p>Differential expression results</p></li><li><p>Functional enrichment results</p></li></ul><p>In addition, prepare a short report (approximately <strong>2–4 pages</strong>) including:</p><ol><li><p>Introduction</p></li><li><p>Experimental design</p></li><li><p>Methods</p></li><li><p>Results</p></li><li><p>Functional enrichment analysis</p></li><li><p>Biological interpretation</p></li><li><p>Conclusions</p></li></ol><hr><h1>Assessment</h1><p>Your project will be assessed on:</p><ul><li><p>Correct application of the RNA-seq workflow</p></li><li><p>Organization and reproducibility</p></li><li><p>Quality of figures and analyses</p></li><li><p>Appropriate use of statistical methods</p></li><li><p>Biological interpretation of the results</p></li><li><p>Quality and clarity of the final report</p></li></ul><p>The emphasis is on demonstrating your understanding of the complete RNA-seq analysis workflow rather than simply reproducing expected results.</p></body></html><!--EndFragment-->
-</body>
-</html>
+```
+
+Each sample consists of two FASTQ files:
+
+- Read 1 (R1)
+- Read 2 (R2)
+
+---
+
+# Project Workflow
+
+You are expected to perform the same RNA-seq workflow that we completed for **Boström et al. (2017)**.
+
+## 1. Data Pre-processing
+
+- Create a suitable project directory structure.
+- Inspect the raw FASTQ files.
+- Perform quality assessment using **FastQC**.
+- Examine sequencing quality.
+- Remove adapters and low-quality bases using **fastp**.
+- Reassess read quality after trimming.
+
+---
+
+## 2. Reference Preparation
+
+- Download or use the provided reference transcriptome.
+- Build (or use) the provided **Kallisto** index.
+- Understand why indexing is required.
+
+---
+
+## 3. Transcript Quantification
+
+Use **Kallisto** to quantify transcript abundance for each sample.
+
+After quantification:
+
+- Inspect the output files.
+- Understand TPM, estimated counts, and abundance estimates.
+- Organize all outputs into a single directory.
+
+---
+
+## 4. Differential Gene Expression Analysis
+
+Using **R**, perform the downstream analysis:
+
+- Import Kallisto outputs using **tximport**.
+- Generate gene-level counts.
+- Create the DESeq2 dataset.
+- Normalize the data.
+- Perform differential expression analysis.
+
+Generate the following visualizations where appropriate:
+
+- PCA plot
+- Sample distance heatmap
+- MA plot
+- Volcano plot
+- Heatmap of differentially expressed genes
+
+---
+
+## 5. Functional Enrichment Analysis
+
+Perform functional analysis of the differentially expressed genes.
+
+Include:
+
+- Gene Ontology (GO) enrichment
+- KEGG pathway enrichment
+- Appropriate visualizations
+- Biological interpretation
+
+---
+
+## 6. Biological Interpretation
+
+Interpret your results.
+
+Consider questions such as:
+
+- Which genes respond to UV treatment?
+- Which genes are up- or down-regulated?
+- Which pathways are enriched?
+- Are apoptosis-related pathways activated?
+- How do the responses differ between 1 hour and 3 hours?
+- Are your findings consistent with current biological knowledge?
+
+---
+
+# Optional: Using Nextflow
+
+Throughout the practical sessions, every analysis step was performed manually to help you understand the underlying methods and software.
+
+Since you are now familiar with **Nextflow** and workflow management systems, you are encouraged to complete this project using an appropriate **Nextflow RNA-seq pipeline** (e.g. an **nf-core** RNA-seq workflow) if you wish.
+
+Using a workflow management system is considered best practice because it improves:
+
+- Reproducibility
+- Scalability
+- Automation
+- Portability
+
+Regardless of the approach you choose, you should understand every step of the analysis and be able to explain and interpret your results.
+
+---
+
+# Deliverables
+
+Submit:
+
+- Project directory
+- Analysis scripts (R or R Markdown)
+- Figures
+- Differential expression results
+- Functional enrichment results
+
+Prepare a short report (approximately **2–4 pages**) including:
+
+1. Introduction
+2. Experimental Design
+3. Methods
+4. Results
+5. Functional Enrichment Analysis
+6. Discussion
+7. Conclusions
+
+---
+
+# Assessment
+
+Your project will be assessed on:
+
+- Correct application of the RNA-seq workflow
+- Organization and reproducibility
+- Quality of analyses and figures
+- Appropriate statistical analysis
+- Biological interpretation
+- Quality of the final report
+
+The emphasis is on demonstrating your understanding of the complete RNA-seq analysis workflow rather than simply reproducing expected results.
