@@ -58,6 +58,10 @@ Interpret your results in the context of **cell apoptosis** by addressing questi
 * Are the enriched pathways consistent with the expected apoptosis response?
 * How do your findings compare with the published study or current biological knowledge?
 
+## Using Nextflow (Optional)
+
+Throughout the practical sessions, we performed each analysis step manually to understand the underlying concepts and tools involved in an RNA-seq workflow. Since you are now familiar with Nextflow and workflow management, you are encouraged to use an appropriate Nextflow pipeline (e.g., an nf-core RNA-seq workflow or another suitable pipeline) for your student project if you wish. Using a workflow management system is considered good bioinformatics practice, as it improves reproducibility, scalability, and ease of execution. Regardless of the approach you choose, you should understand the purpose of each analysis step and be able to interpret the resulting outputs.
+
 ## Deliverables
 
 By the end of the project, you should submit:
