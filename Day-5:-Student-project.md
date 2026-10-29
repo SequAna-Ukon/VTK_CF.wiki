@@ -57,15 +57,15 @@ After harvesting:
 
 | Sample | Cell Type | Time | Replicate |
 |---------|-----------|------|----------:|
-| 0h_Rep1 | HeLa Kyoto WT | 0 h | 1 |
-| 0h_Rep2 | HeLa Kyoto WT | 0 h | 2 |
-| 0h_Rep3 | HeLa Kyoto WT | 0 h | 3 |
-| 1h_Rep1 | HeLa Kyoto WT | 1 h | 1 |
-| 1h_Rep2 | HeLa Kyoto WT | 1 h | 2 |
-| 1h_Rep3 | HeLa Kyoto WT | 1 h | 3 |
-| 3h_Rep1 | HeLa Kyoto WT | 3 h | 1 |
-| 3h_Rep2 | HeLa Kyoto WT | 3 h | 2 |
-| 3h_Rep3 | HeLa Kyoto WT | 3 h | 3 |
+| T0_MAZP0| HeLa Kyoto WT | 0 h | 1 |
+| T0_PF0h | HeLa Kyoto WT | 0 h | 2 |
+| T0_SH0 | HeLa Kyoto WT | 0 h | 3 |
+| T1_Lh1 | HeLa Kyoto WT | 1 h | 1 |
+| T1_MK1h | HeLa Kyoto WT | 1 h | 2 |
+| T1_MW1h | HeLa Kyoto WT | 1 h | 3 |
+| T3_IA03| HeLa Kyoto WT | 3 h | 1 |
+| T3_JL3h | HeLa Kyoto WT | 3 h | 2 |
+| T3_SP3 | HeLa Kyoto WT | 3 h | 3 |
 
 ---
 
@@ -76,7 +76,7 @@ The sequencing data are paired-end Illumina FASTQ files.
 Example:
 
 ```bash
-ls VTK2024-RNAseq/*.fastq.gz
+ls Apoptosis/*.fastq.gz
 ```
 
 ```
