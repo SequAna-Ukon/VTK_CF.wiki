@@ -99,7 +99,7 @@ Before we map or align, we index our reference.
 [What is the GRCh38 assembly?](https://gatk.broadinstitute.org/hc/en-us/articles/360035890951-Human-genome-reference-builds-GRCh38-or-hg38-b37-hg19)
 
 ````bash
-kallisto index -i Homo_sapiens.GRCh38.cdna.all.kallisto.index Homo_sapiens.GRCh38.cdna.all.short_name.fa
+kallisto index -i Homo_sapiens.GRCh38.cdna.all.kallisto.index Homo_sapiens.GRCh38.cdna.all.short_name.fa.gz
 ````
 - indexing may takes long time and requires a lot of resources, then i provided in the same location ```/home/bio16100/bostrom/Reference/transcriptome/Homo_sapiens.GRCh38.cdna.all.kallisto.index```
 ## Part 3: pseudo-alignment with kallisto
