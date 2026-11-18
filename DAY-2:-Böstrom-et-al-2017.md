@@ -65,7 +65,7 @@ These can largely be categorized into two:
 We're going to go the pseudo-alignment route with [kallisto](https://pachterlab.github.io/kallisto/): it's fast and does exactly what we need. As we're working with Human data, there is a well-established set of transcripts to map to (the transcriptome).
 
 I've downloaded the Ensembl transcriptome (release 107) from [here](https://ftp.ensembl.org/pub/release-107/fasta/homo_sapiens/cdna/). 
-For emergencies, I've already downloaded the data we need. It's in the following directory on Gitpod: `/home/bio16100/Reference/transcriptome`
+For emergencies, I've already downloaded the data we need. It's in the following directory on the server: `/home/bio16100/bostrom/Reference/transcriptome`
 
 > **Exercise**: symlink the transcriptome into your directory structure somewhere. Look at the first 10 or so lines of the transcriptome using `zcat` piped into `head`.
 
