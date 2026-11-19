@@ -24,13 +24,13 @@ docker images
     ````
    - Also, images can be run interacrtively
    ```bash
-    docker run -it staphb/fastqc
+   docker run --rm -it --entrypoint /bin/bash staphb/fastqc
    ````
-   - in the interactive mode you should consider mounting the current directory 
+   - In interactive mode, you should consider mounting the current directory 
    ````bash
-   docker run -v $PWD:$PWD -w $PWD -it staphb/fastqc
+   docker run --rm -v "$PWD:$PWD" -w "$PWD" -it   --entrypoint /bin/bash   staphb/fastqc
    ````
-- Build your docker image
+- Build your Docker image
 
 Docker images are created by using a so-called Dockerfile,a simple text file containing a list of commands to assemble and configure the image with the software packages required. For example, a Dockerfile to create a container with curl installed could be as simple as this:
 
