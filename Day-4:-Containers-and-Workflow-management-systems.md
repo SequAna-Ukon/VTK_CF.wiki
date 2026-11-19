@@ -107,7 +107,7 @@ nextflow run nf-core/fetchngs -r 1.13.0  -profile mamba --input ids.csv --nf_cor
 - Anyway, I already downloaded the required data for the next task on the server. So if run the nf-core/fetchngs on your directory, make sure to clean all images ````nextflow clean -f```` and remove ````work```` and ````raw_reads```` directories before running the following nexflow tasks, to save the limited space.
 
 ````bash
-nextflow run nf-core/rnaseq -r 3.28.0 -profile [singularity/docker/mamba] --input /home/bio16100/bostrom/Reference/raw_reads/samplesheet/samplesheet.csv --outdir bostrom_nfcore --genome GRCh38 --trimmer fastp --pseudo_aligner kallisto --kallisto_quant_fraglen 200 --kallisto_quant_fraglen_sd 30 --skip_alignment
+nextflow run nf-core/rnaseq -r 3.28.0 -profile docker -params-file rnaseq_params.json 
 ````
 - This command will produce massive intermediate files, so running on your laptop may not be possible. Still, this example may be challenging to do on a laptop, so I already set and tested it and placed the results ````/home/bio16100/bostrom/bostrom_nfcore/```` on SequAna's server.
 
