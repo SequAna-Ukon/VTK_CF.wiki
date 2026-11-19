@@ -1,6 +1,6 @@
 ## part 1: Containers
 
-Computational workflows are rarely composed of a single script or tool. More often, they depend on dozens of software components or libraries.Installing and maintaining such dependencies is a challenging task and a common source of irreproducibility in scientific applications. To overcome these issues, you can use a container technology that enables software dependencies. These container images can be easily deployed in any platform that supports the container runtime. Containers can be executed in an isolated manner from the hosting system. Having its own copy of the file system, processing space, and memory management. Docker is a handy management tool to build, run and share container images. These container images can be uploaded and published in a centralized repository known as [Docker Hub](https://hub.docker.com/), or hosted by other parties, such as [Quay](https://quay.io/). Good tutorial materials are available [here](https://training.nextflow.io/latest/hello_nextflow/05_hello_containers/#1-use-a-container-manually). but i will just demonstrate few examples on the server.
+Computational workflows are rarely composed of a single script or tool. More often, they depend on dozens of software components or libraries. Installing and maintaining such dependencies is a challenging task and a common source of irreproducibility in scientific applications. To address these issues, you can use container technology to package software dependencies. These container images can be easily deployed in any platform that supports the container runtime. Containers can be executed in an isolated manner from the hosting system. Having its own copy of the file system, processing space, and memory management. Docker is a handy management tool to build, run and share container images. These container images can be uploaded and published in a centralized repository known as [Docker Hub](https://hub.docker.com/), or hosted by other parties, such as [Quay](https://quay.io/). Good tutorial materials are available [here](https://training.nextflow.io/latest/hello_nextflow/05_hello_containers/#1-use-a-container-manually). but i will just demonstrate few examples on the server.
 
 - Run the publicly available ```hello-world``` container
 
@@ -107,9 +107,9 @@ nextflow run nf-core/fetchngs -r 1.13.0  -profile mamba --input ids.csv --nf_cor
 - Anyway, I already downloaded the required data for the next task on the server. So if run the nf-core/fetchngs on your directory, make sure to clean all images ````nextflow clean -f```` and remove ````work```` and ````raw_reads```` directories before running the following nexflow tasks, to save the limited space.
 
 ````bash
-nextflow run nf-core/rnaseq -r 3.22.0 -profile [singularity/docker/mamba] --input /home/bio16100/bostrom/Reference/raw_reads/samplesheet/samplesheet.csv --outdir bostrom_nfcore --genome GRCh38 --trimmer fastp --pseudo_aligner kallisto --kallisto_quant_fraglen 200 --kallisto_quant_fraglen_sd 30 --skip_alignment
+nextflow run nf-core/rnaseq -r 3.28.0 -profile [singularity/docker/mamba] --input /home/bio16100/bostrom/Reference/raw_reads/samplesheet/samplesheet.csv --outdir bostrom_nfcore --genome GRCh38 --trimmer fastp --pseudo_aligner kallisto --kallisto_quant_fraglen 200 --kallisto_quant_fraglen_sd 30 --skip_alignment
 ````
 - This command will produce massive intermediate files, so running on your laptop may not be possible. Still, this example may be challenging to do on a laptop, so I already set and tested it and placed the results ````/home/bio16100/bostrom/bostrom_nfcore/```` on SequAna's server.
 
 
-> **Exercise**: While we wait let's try to generate the DAG graph for ````nf-core/fetchngs```` and ````nf-core/rnaseq```` pipelines.
+> **Exercise**: While we wait, let's try to generate the DAG graph for ````nf-core/fetchngs```` and ````nf-core/rnaseq```` pipelines.
