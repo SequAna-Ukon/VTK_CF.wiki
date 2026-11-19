@@ -85,19 +85,19 @@ dot -Tpng -o bostrom_dag.png bostrom.dot
 
 ## part 3: nf-core
 
-If you are not generally excited by Nextflow or programming, then the good news is that it will still be working with Nexflow by using the developed pipelines at [nf-core](https://nf-co.re/). nf-core is a community effort to collect a curated set of analysis pipelines built using Nextflow. It provides highly automated and optimized pipelines that guarantee the reproducibility of results for their users. Single users profit from portable, documented, and easy-to-use workflows
+If you are not generally excited by Nextflow or programming, then the good news is that it will still work with Nextflow by using the developed pipelines at [nf-core](https://nf-co.re/). nf-core is a community effort to collect a curated set of analysis pipelines built using Nextflow. It provides highly automated and optimized pipelines that guarantee the reproducibility of results for its users. Single users profit from portable, documented, and easy-to-use workflows
 
 Sure, not all analysis pipelines are available, but the good news is that bulk RNASeq is available, which can be used for our data. Then, let's take a look at it. 
 
-> **Exercise**: You will find that there is considerable documentation on nf-core [here](https://nf-co.re/docs/usage/introduction). Also, please read carefully documentation of the nf-core [rnaseq pipeline](https://nf-co.re/rnaseq/3.22.0)
+> **Exercise**: You will find that there is considerable documentation on nf-core [here](https://nf-co.re/docs/usage/introduction). Also, please read the documentation of the nf-core [rnaseq pipeline](https://nf-co.re/rnaseq/3.28.0)
 
-i believe that after reading the pipeline documentation, you can run it by yourself but here i will brief some hands-out
+i believe that after reading the pipeline documentation, you can run it by yourself, but here i will brief some hands-on
 
-Let's start from the very beginning using nf-core. We can use a pipeline line called [fetching](https://nf-co.re/fetchngs/1.12.0) to download the raw data from GeneBank. One advantage of using this pipeline is that it will prepare the metadata file for us after activating the falg ````--nf_core_pipeline rnaseq````
+Let's start from the very beginning using nf-core. We can use a pipeline called [fetching](https://nf-co.re/fetchngs/1.13.0) to download the raw data from GeneBank. One advantage of using this pipeline is that it will prepare the metadata file for us after activating the flag ````--nf_core_pipeline rnaseq````
 
 
 ````bash
-nextflow run nf-core/fetchngs -r 1.12.0  -profile mamba --input ids.csv --nf_core_pipeline rnaseq  --outdir raw_reads --download_method aspera
+nextflow run nf-core/fetchngs -r 1.13.0  -profile mamba --input ids.csv --nf_core_pipeline rnaseq  --outdir raw_reads --download_method aspera
 
 ````
 
