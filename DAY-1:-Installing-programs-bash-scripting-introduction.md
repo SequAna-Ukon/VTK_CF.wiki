@@ -67,7 +67,7 @@ One of the first tasks we will need to undertake for our analysis is getting the
 
 We will download the data from the [European Nucleotide Archive (ENA)](https://www.ebi.ac.uk/ena/browser/home).
 
-We will use their [File Downloader Command Line Tool](https://ena-docs.readthedocs.io/en/latest/retrieval/file-download.html#using-ena-file-downloader-command-line-tool) that is hosted on GitHub [here](https://github.com/enasequence/ena-ftp-downloader/).
+We will use their [File Downloader Command Line Tool](https://ena-docs.readthedocs.io/en/latest/retrieval/file-download.html#using-ena-file-downloader-command-line-tool) that can be downloaded using ```wget http://ftp.ebi.ac.uk/pub/databases/ena/tools/ena-file-downloader.zip```.
 
 > **Exercise:** Install the ENA File Downloader in your directory and make sure you can get it to execute.
 
