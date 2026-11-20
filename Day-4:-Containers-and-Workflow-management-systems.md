@@ -91,7 +91,7 @@ Sure, not all analysis pipelines are available, but the good news is that bulk R
 
 > **Exercise**: You will find that there is considerable documentation on nf-core [here](https://nf-co.re/docs/usage/introduction). Also, please read the documentation of the nf-core [rnaseq pipeline](https://nf-co.re/rnaseq/3.28.0)
 
-i believe that after reading the pipeline documentation, you can run it by yourself, but here i will brief some hands-on
+i believe that after reading the pipeline documentation, you can run it by yourself, but here i will share some hands-on
 
 Let's start from the very beginning using nf-core. We can use a pipeline called [fetching](https://nf-co.re/fetchngs/1.13.0) to download the raw data from GeneBank. One advantage of using this pipeline is that it will prepare the metadata file for us after activating the flag ````--nf_core_pipeline rnaseq````
 
@@ -104,7 +104,9 @@ nextflow run nf-core/fetchngs -r 1.13.0  -profile mamba --input ids.csv --nf_cor
 
 > **Exercise** Try to download the Hela raw reads from the Böstrom et al. 2017 study using the fetching pipeline. You can use the list of accession numbers that I prepared: ```ids.csv```. Feel free to prepare your own file according to the documentation.
 
-- Anyway, I already downloaded the required data for the next task on the server. So if run the nf-core/fetchngs on your directory, make sure to clean all images ````nextflow clean -f```` and remove ````work```` and ````raw_reads```` directories before running the following nexflow tasks, to save the limited space.
+- Anyway, I already downloaded the required data for the next task on the server. So if you run nf-core/fetchngs in your directory, make sure to clean all images ````nextflow clean -f```` and remove the ````work```` and ````raw_reads```` directories before running the following Nextflow tasks, to save limited space.
+
+- the best wat to prepare a ```json``` file with all parameters whican can generated from [HERE](https://oldsite.nf-co.re/launch?id=1795161726_a33c70924e84) and i keep a copy on this hand-on [HERE](https://github.com/SequAna-Ukon/VTK_CF/blob/main/bostrom/rnaseq_params.json).
 
 ````bash
 nextflow run nf-core/rnaseq -r 3.28.0 -profile docker -params-file rnaseq_params.json 
