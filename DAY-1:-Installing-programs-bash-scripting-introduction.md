@@ -63,14 +63,6 @@ While this might seem convenient, there are many reasons not to install programs
 
 There are several ways to overcome the above issues. One is to download the source code for programs or pre-compiled programs and install these in a local directory. While this solves the problem of root access and the program will only be installed for your use, it still doesn't help us with managing multiple versions of programs. It can also be challenging to download the source code of some programs and get it to compile correctly often due to dependency issues. However, sometimes downloading a program and installing it yourself is the only option available to you.
 
-One of the first tasks we will need to undertake for our analysis is getting the sequencing data associated with the studies.
-
-We will download the data from the [European Nucleotide Archive (ENA)](https://www.ebi.ac.uk/ena/browser/home).
-
-We will use their [File Downloader Command Line Tool](https://ena-docs.readthedocs.io/en/latest/retrieval/file-download.html#using-ena-file-downloader-command-line-tool) that can be downloaded using ```wget http://ftp.ebi.ac.uk/pub/databases/ena/tools/ena-file-downloader.zip```.
-
-> **Exercise:** Install the ENA File Downloader in your directory and make sure you can get it to execute.
-
 We will work with this program later on to download data. But first, let's meet another option for installing programs: [Conda](https://conda.io/projects/conda/en/latest/index.html) - a package manager that allows you to create multiple environments, often specific to a given project or analysis, that can have different packages and programs installed in them.
 
 See [here](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html) for managing environments with conda. Conda can be installed in your home directory without root access (sudo access) and enables you to install programs locally.
@@ -93,12 +85,23 @@ We will use this environment later on.
 ## Part 4: Fetching data, directory permissions, and working with symlinks
 Now it's time to get some data.
 
+One of the first tasks we will need to undertake for our analysis is getting the sequencing data associated with the studies.
+
+
 > **Exercise:** Find where the data from Böstrom et al 2017 paper is deposited. Use the ENA File Downloader that you installed earlier to download a subset of data that represents HeLa (G1, S and G2) cell samples from the Böstrom et al 2017 paper.
 You can find the sequencing reads details [Here](https://www.ncbi.nlm.nih.gov/Traces/study/?acc=PRJNA413699&o=acc_s%3Aa&s=SRR6150369,SRR6150370,SRR6150371,SRR6150372,SRR6150373,SRR6150374,SRR6150375,SRR6150376,SRR6150377,SRR6150378,SRR6150379,SRR6150380,SRR6150381,SRR6150382,SRR6150383,SRR6150384,SRR6150385,SRR6150386,SRR6150387,SRR6150388,SRR6150389).
+
+We will download the data from the [European Nucleotide Archive (ENA)](https://www.ebi.ac.uk/ena/browser/home).
+
+We will use their [File Downloader Command Line Tool](https://ena-docs.readthedocs.io/en/latest/retrieval/file-download.html#using-ena-file-downloader-command-line-tool) that can be downloaded using ```wget http://ftp.ebi.ac.uk/pub/databases/ena/tools/ena-file-downloader.zip```.
+
+> **Exercise:** Install the ENA File Downloader in your directory and make sure you can get it to execute.
+
 
 ````bash
 java -jar ena-file-downloader.jar --accessions=[accession1],[accession2],..........  --format=READS_FASTQ --location=./ --protocol=FTP --asperaLocation=null --email=[your_email]
 ````
+
 
 Wow! Great work, you've now got real sequencing data in your home directory.
 
