@@ -141,7 +141,18 @@ Now it's time for us to create the DESeq2 object and perform the analysis.
 
 The DESeq2 documentation is fantastic and I would suggest you open it up now and follow along. To create the first figure from the paper, we'll be using some of the standard approaches in this document. OR WILL WE!
 
-> **Exercise**: Have you thought about how we create a heat map like the one they produced in the paper? Have a look at the methods of the paper. Critically appraise them. Do you think they are sufficient to be able to reproduce the findings?
+> **Exercise**: Have you thought about how we create a heat map like the one they produced in the paper? Look at the paper's methods. Critically appraise them. Do you think they are sufficient to be able to reproduce the findings?
 
 
-If the differential expression analysis is not clear [HERE](https://github.com/SequAna-Ukon/VTK_CF/wiki/Differential-Expression-Analysis), some additional hands-on.
+If the differential expression analysis is unclear [HERE](https://github.com/SequAna-Ukon/VTK_CF/wiki/Differential-Expression-Analysis), some additional hands-on work is needed. Also, I prepared a new version of the [R script](https://github.com/SequAna-Ukon/VTK_CF/blob/main/bostrom/bostrom_DGE_new.R) that can be used with any experiment without editing and can be run using:
+
+````bash
+Rscript bostrom_DGE_new.R \
+  --metadata ../bostrom/bostrom_meta.csv \
+  --kallisto ../bostrom/kallisto_out/ \
+  --condition cell_cycle_stage \
+  --organism "Homo sapiens" \
+  --ensembl-release 107 \
+  --outdir DE_results
+````
+
