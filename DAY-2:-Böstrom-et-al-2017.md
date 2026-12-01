@@ -143,3 +143,5 @@ The DESeq2 documentation is fantastic and I would suggest you open it up now and
 
 > **Exercise**: Have you thought about how we create a heat map like the one they produced in the paper? Have a look at the methods of the paper. Critically appraise them. Do you think they are sufficient to be able to reproduce the findings?
 
+
+If the differential expression analysis is not clear [HERE](https://github.com/SequAna-Ukon/VTK_CF/wiki/Differential-Expression-Analysis), some additional hands-on.
