@@ -65,8 +65,8 @@ library(org.Hs.eg.db)
 ````
 ⚡ Step 2. Load Genes
 ````r
-sig_genes_unique <- read.table("sig_genes_unique.txt", stringsAsFactors = FALSE)[,1]
-sig_genes_redundant <- read.table("sig_genes_redundant.txt", stringsAsFactors = FALSE)[,1]
+sig_genes_unique <- read.table("DE_results/sig_genes_unique.txt", stringsAsFactors = FALSE)[,1]
+sig_genes_redundant <- read.table("DE_results/sig_genes_redundant.txt", stringsAsFactors = FALSE)[,1]
 ````
 ⚡ Step 3. Convert Ensembl → Entrez IDs
 ClusterProfiler works best with Entrez IDs, so we map:
