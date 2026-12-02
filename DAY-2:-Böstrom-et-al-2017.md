@@ -147,7 +147,7 @@ The DESeq2 documentation is fantastic and I would suggest you open it up now and
 If the differential expression analysis is unclear [HERE](https://github.com/SequAna-Ukon/VTK_CF/wiki/Differential-Expression-Analysis), some additional hands-on work is needed. Also, I prepared a new version of the [R script](https://github.com/SequAna-Ukon/VTK_CF/blob/main/bostrom/bostrom_DGE_new.R) that can be used with any experiment without editing and can be run using:
 
 ````bash
-Rscript bostrom_DGE_new.R \
+Rscript ../bostrom/bostrom_DGE_new.R \
   --metadata ../bostrom/bostrom_meta.csv \
   --kallisto ../bostrom/kallisto_out/ \
   --condition cell_cycle_stage \
