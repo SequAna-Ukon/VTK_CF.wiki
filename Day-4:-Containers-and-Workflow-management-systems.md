@@ -106,7 +106,7 @@ nextflow run nf-core/fetchngs -r 1.13.0  -profile mamba --input ids.csv --nf_cor
 
 - Anyway, I already downloaded the required data for the next task on the server. So if you run nf-core/fetchngs in your directory, make sure to clean all images ````nextflow clean -f```` and remove the ````work```` and ````raw_reads```` directories before running the following Nextflow tasks, to save limited space.
 
-- the best wat to prepare a ```json``` file with all parameters whican can generated from [HERE](https://oldsite.nf-co.re/launch?id=1795161726_a33c70924e84) and i keep a copy on this hand-on [HERE](https://github.com/SequAna-Ukon/VTK_CF/blob/main/bostrom/rnaseq_params.json).
+- The best way is to prepare a ```json``` file with all parameters whican can generated from [HERE](https://oldsite.nf-co.re/launch?id=1795161726_a33c70924e84) and i keep a copy on this hand-on [HERE](https://github.com/SequAna-Ukon/VTK_CF/blob/main/bostrom/rnaseq_params.json).
 
 ````bash
 nextflow run nf-core/rnaseq -r 3.28.0 -profile docker -params-file rnaseq_params.json 
