@@ -68,7 +68,7 @@ There is! It's called [Nextflow](https://www.nextflow.io/docs/latest/getstarted.
 nextflow run bostrom.nf
 ````
 
-- Double check the other nextflow commands such as ````clean````, ````list```` and options such as ````-bg```` , ````-config```` and ````-resume````
+- Double check the other nextflow commands such as ````clean````, ````log```` and options such as ````-bg```` , ````-config```` and ````-resume````
 
 ### nextflow Direct Acyclic Graph (DAG)
 
